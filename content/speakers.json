@@ -1,5 +1,5 @@
 {
-  "_help": "Confirmed invited speakers only (this repository is public: no emails, phone numbers or notes). The site sorts speakers by sort_name within each track (1, 2 or 3). Leave talk_title empty to show 'Title to be announced'. photo: path such as 'assets/img/speakers/jane-doe.jpg', or empty for a neutral placeholder. Record every photo's source in PHOTO_CREDITS.md. See README.md.",
+  "_help": "Confirmed invited speakers only (this repository is public: no emails, phone numbers or notes). The site sorts speakers by sort_name within each track (1, 2 or 3). Leave talk_title empty to show 'Title to be announced'. photo: path such as 'assets/img/speakers/jane-doe.jpg', or empty for a neutral placeholder. Record every photo's source in PHOTO_CREDITS.md. See README.md. Optional framing for the circular portrait: photo_position (e.g. '50% 30%', the point kept fixed) and photo_zoom (e.g. 1.2 to enlarge the face; use 1 or empty for none).",
   "speakers": [
     {
       "name": "Gary Moed",
@@ -11,7 +11,9 @@
       "track": 1,
       "talk_title": "A Global Wave of Hope: Exciting Insights and Findings in SOS Meditation Research",
       "photo": "assets/img/speakers/gary-moed.jpg",
-      "photo_alt": "Photograph of Gary Moed"
+      "photo_alt": "Photograph of Gary Moed",
+      "photo_position": "",
+      "photo_zoom": ""
     },
     {
       "name": "Andreas Michalsen",
@@ -23,7 +25,9 @@
       "track": 1,
       "talk_title": "Clinical Efficacy of Meditation in the Treatment of Chronic Pain and Stress-Related Disorders",
       "photo": "assets/img/speakers/andreas-michalsen.jpg",
-      "photo_alt": "Photograph of Andreas Michalsen"
+      "photo_alt": "Photograph of Andreas Michalsen",
+      "photo_position": "48% 26%",
+      "photo_zoom": 1.25
     },
     {
       "name": "Saraswati Sukumar",
@@ -35,7 +39,9 @@
       "track": 1,
       "talk_title": "Investigating the Effects of SOS Meditation on Women with Breast Cancer",
       "photo": "assets/img/speakers/saraswati-sukumar.jpg",
-      "photo_alt": "Photograph of Saraswati Sukumar"
+      "photo_alt": "Photograph of Saraswati Sukumar",
+      "photo_position": "50% 22%",
+      "photo_zoom": 1.1
     },
     {
       "name": "Mark Young",
@@ -47,7 +53,9 @@
       "track": 1,
       "talk_title": "A Decade of Meditation Research: Findings, Methodological Challenges, and Lessons Learned",
       "photo": "assets/img/speakers/mark-young.jpg",
-      "photo_alt": "Photograph of Mark Young"
+      "photo_alt": "Photograph of Mark Young",
+      "photo_position": "",
+      "photo_zoom": ""
     },
     {
       "name": "Manish Saggar",
@@ -59,7 +67,9 @@
       "track": 1,
       "talk_title": "Contemplative Neuroscience in the Age of AI: From Scientific Discovery to Education",
       "photo": "assets/img/speakers/manish-saggar.jpg",
-      "photo_alt": "Photograph of Manish Saggar"
+      "photo_alt": "Photograph of Manish Saggar",
+      "photo_position": "",
+      "photo_zoom": ""
     },
     {
       "name": "Lalit Kumar",
@@ -71,7 +81,9 @@
       "track": 1,
       "talk_title": "Mental Resilience through Meditation: Evidence from the COVID-19 Pandemic",
       "photo": "assets/img/speakers/lalit-kumar.jpg",
-      "photo_alt": "Photograph of Lalit Kumar"
+      "photo_alt": "Photograph of Lalit Kumar",
+      "photo_position": "50% 30%",
+      "photo_zoom": 1.05
     },
     {
       "name": "Usha Rani",
@@ -83,7 +95,9 @@
       "track": 1,
       "talk_title": "Meditation and Conscious Living Course: Insights from a Higher Education Institute",
       "photo": "assets/img/speakers/usha-rani.jpg",
-      "photo_alt": "Photograph of Usha Rani"
+      "photo_alt": "Photograph of Usha Rani",
+      "photo_position": "50% 30%",
+      "photo_zoom": 1.2
     },
     {
       "name": "Usha Udaar",
@@ -95,7 +109,9 @@
       "track": 1,
       "talk_title": "",
       "photo": "assets/img/speakers/usha-udaar.jpg",
-      "photo_alt": "Photograph of Usha Udaar"
+      "photo_alt": "Photograph of Usha Udaar",
+      "photo_position": "47% 28%",
+      "photo_zoom": 1.3
     },
     {
       "name": "Puja Munjal",
@@ -107,7 +123,9 @@
       "track": 1,
       "talk_title": "",
       "photo": "assets/img/speakers/puja-munjal.jpg",
-      "photo_alt": "Photograph of Puja Munjal"
+      "photo_alt": "Photograph of Puja Munjal",
+      "photo_position": "",
+      "photo_zoom": ""
     },
     {
       "name": "Anup Naha",
@@ -119,7 +137,9 @@
       "track": 1,
       "talk_title": "Serving Others, Discovering Self: Connecting Volunteering and Meditation",
       "photo": "assets/img/speakers/anup-naha.jpg",
-      "photo_alt": "Photograph of Anup Naha"
+      "photo_alt": "Photograph of Anup Naha",
+      "photo_position": "50% 28%",
+      "photo_zoom": 1.1
     },
     {
       "name": "Akash Tomar",
@@ -131,7 +151,9 @@
       "track": 1,
       "talk_title": "Meditation and Its Medical Benefits",
       "photo": "",
-      "photo_alt": ""
+      "photo_alt": "",
+      "photo_position": "",
+      "photo_zoom": ""
     },
     {
       "name": "Jyoti Kumar",
@@ -143,7 +165,9 @@
       "track": 1,
       "talk_title": "Comparative Reflections on Consciousness Studies in Modern Neuroscience and Traditional Knowledge Sources",
       "photo": "assets/img/speakers/jyoti-kumar.jpg",
-      "photo_alt": "Photograph of Jyoti Kumar"
+      "photo_alt": "Photograph of Jyoti Kumar",
+      "photo_position": "50% 28%",
+      "photo_zoom": 1.1
     },
     {
       "name": "Supratim Ray",
@@ -155,7 +179,9 @@
       "track": 1,
       "talk_title": "Effect of Meditation on the Brain",
       "photo": "assets/img/speakers/supratim-ray.jpg",
-      "photo_alt": "Photograph of Supratim Ray"
+      "photo_alt": "Photograph of Supratim Ray",
+      "photo_position": "50% 24%",
+      "photo_zoom": 1.15
     },
     {
       "name": "Arnav Bhavsar",
@@ -167,7 +193,9 @@
       "track": 1,
       "talk_title": "HRV Analysis of Swara Yoga, and Yoga for Digital Addiction",
       "photo": "assets/img/speakers/arnav-bhavsar.jpg",
-      "photo_alt": "Photograph of Arnav Bhavsar"
+      "photo_alt": "Photograph of Arnav Bhavsar",
+      "photo_position": "",
+      "photo_zoom": ""
     },
     {
       "name": "Tharun Kumar Reddy Bollu",
@@ -179,7 +207,9 @@
       "track": 1,
       "talk_title": "",
       "photo": "assets/img/speakers/tharun-kumar-reddy-bollu.jpg",
-      "photo_alt": "Photograph of Tharun Kumar Reddy Bollu"
+      "photo_alt": "Photograph of Tharun Kumar Reddy Bollu",
+      "photo_position": "",
+      "photo_zoom": ""
     },
     {
       "name": "Narayanan Srinivasan",
@@ -191,7 +221,9 @@
       "track": 1,
       "talk_title": "Meditation and Perceptual Experience",
       "photo": "assets/img/speakers/narayanan-srinivasan.jpg",
-      "photo_alt": "Photograph of Narayanan Srinivasan"
+      "photo_alt": "Photograph of Narayanan Srinivasan",
+      "photo_position": "52% 28%",
+      "photo_zoom": 1.35
     },
     {
       "name": "Swayam Bagaria",
@@ -203,7 +235,9 @@
       "track": 1,
       "talk_title": "",
       "photo": "assets/img/speakers/swayam-bagaria.jpg",
-      "photo_alt": "Photograph of Swayam Bagaria"
+      "photo_alt": "Photograph of Swayam Bagaria",
+      "photo_position": "50% 28%",
+      "photo_zoom": 1.45
     },
     {
       "name": "Jobin K",
@@ -215,7 +249,9 @@
       "track": 1,
       "talk_title": "Mindfulness-Based Yoga Practice",
       "photo": "assets/img/speakers/jobin-k.jpg",
-      "photo_alt": "Photograph of Jobin K"
+      "photo_alt": "Photograph of Jobin K",
+      "photo_position": "",
+      "photo_zoom": ""
     }
   ]
 }

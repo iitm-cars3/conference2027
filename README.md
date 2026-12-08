@@ -76,6 +76,7 @@ Each speaker in `content/speakers.json` looks like this:
 - **track**: `1`, `2` or `3`. Speakers are grouped by track and sorted alphabetically by `sort_name` (surname). Tracks with no speakers show "Invited speakers for this track will be announced soon."
 - **talk_title**: leave as `""` to show "Title to be announced". A single note above the list says titles are preliminary.
 - Optional fields (`academic_title`, `position`, `photo`) can be left as `""`.
+- Photos display as circles (cropped by CSS; the files themselves stay square). To adjust framing, set `"photo_zoom"` (e.g. `1.2` enlarges the face) and `"photo_position"` (e.g. `"50% 30%"`: the point that stays fixed while zooming, usually the face). Leave both empty for the default.
 - To remove a speaker, delete their `{ ... }` block and the comma before or after it.
 - Only add speakers who have confirmed and agreed to be listed publicly. This repository is public: never put email addresses, phone numbers or internal notes in it.
 

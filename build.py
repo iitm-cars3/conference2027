@@ -108,6 +108,23 @@ def portrait(src, name, alt, cls, size):
             f'<span aria-hidden="true">{e(initials(name))}</span></div>')
 
 
+def speaker_portrait(s):
+    """Circular portrait. Optional per-speaker tweaks in speakers.json:
+    photo_position (CSS object-position, e.g. "50% 30%") and photo_zoom (e.g. 1.15)."""
+    style = []
+    if s.get("photo_position"):
+        style.append(f'--pos: {s["photo_position"]}')
+    if s.get("photo_zoom"):
+        style.append(f'--zoom: {float(s["photo_zoom"])}')
+    st = f' style="{e("; ".join(style))}"' if style else ""
+    if s.get("photo"):
+        inner = (f'<img src="{e(s["photo"])}" alt="{e(s.get("photo_alt") or s["name"])}" '
+                 f'width="320" height="320" loading="lazy" decoding="async">')
+        return f'<div class="sp-portrait"{st}><span class="sp-frame">{inner}</span></div>'
+    return (f'<div class="sp-portrait placeholder" role="img" aria-label="No photograph available">'
+            f'<span aria-hidden="true">{e(initials(s["name"]))}</span></div>')
+
+
 def speaker_item(s):
     name = e(s["name"])
     if s.get("academic_title"):
@@ -121,7 +138,7 @@ def speaker_item(s):
     t = (s.get("talk_title") or "").strip()
     talk = (f'<p class="talk">{e(t)}</p>' if t
             else '<p class="talk tba">Title to be announced</p>')
-    return (f'<li class="speaker">{portrait(s.get("photo"), s["name"], s.get("photo_alt"), "sp-photo", 320)}'
+    return (f'<li class="speaker">{speaker_portrait(s)}'
             f'<h4 class="sp-name">{name}</h4><p class="sp-aff">{"<br>".join(lines)}</p>{talk}</li>')
 
 
@@ -254,6 +271,12 @@ def main():
     leftover = re.findall(r"\{\{.*?\}\}", page)
     if leftover:
         sys.exit(f"Unreplaced placeholders: {leftover}")
+
+    # Cache-busting: version CSS/JS links by content hash so browsers fetch updates
+    import hashlib
+    for asset in ("assets/css/style.css", "assets/js/main.js"):
+        h = hashlib.sha1((ROOT / asset).read_bytes()).hexdigest()[:8]
+        page = page.replace(f'"{asset}"', f'"{asset}?v={h}"')
 
     if OUT.exists():
         shutil.rmtree(OUT)
