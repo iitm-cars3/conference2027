@@ -187,7 +187,13 @@ i[lang] { font-style: italic; }
 .keynote h2 { color: #fff; font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem); margin-bottom: 24px; }
 .keynote-desc { font-family: var(--serif); font-size: clamp(1.25rem, 1.05rem + .7vw, 1.6rem); line-height: 1.45; color: #f6ecdf; max-width: 46ch; margin: 0 0 20px; }
 .keynote-note { font-size: .95rem; color: #d9c4bd; margin: 0; }
-.keynote-photo { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; border: 1px solid rgba(233, 207, 152, .5); outline: 1px solid rgba(233, 207, 152, .35); outline-offset: 10px; }
+.keynote-photo {
+  display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 30%;
+  border-radius: 50%;            /* oval for a 4:5 portrait */
+  padding: 6px; border: 1px solid rgba(233, 207, 152, .75);
+  box-shadow: 0 0 0 6px var(--maroon-deep), 0 0 0 7px rgba(233, 207, 152, .4);
+  background: var(--maroon-deep);
+}
 .keynote-photo.placeholder { background: #5a1a25; }
 .keynote-photo.placeholder svg { width: 38%; fill: none; stroke: rgba(233, 207, 152, .6); stroke-width: .8; }
 .keynote-photo.placeholder .dot { fill: rgba(233, 207, 152, .8); stroke: none; }
