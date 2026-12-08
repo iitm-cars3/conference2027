@@ -1,0 +1,6 @@
+_site/
+.DS_Store
+# Never commit raw planning/source documents
+*.docx
+*.xlsx
+~$*

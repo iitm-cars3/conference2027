@@ -1,0 +1,183 @@
+{
+  "_help": "Preliminary programme. Days appear in order. 'common' = activities for all participants; 'rooms' = parallel academic sessions keyed by room id. Each session can later get 'time' (e.g. '9:30–11:00'), 'chair', 'details', and 'talks': [{\"time\": \"\", \"speaker\": \"\", \"title\": \"\"}]. Leave a room's 'sessions' empty and set 'tba' to show an 'announced shortly' message. See README.md.",
+  "status_note": "Preliminary programme, subject to change. Individual presentations have not yet been assigned to sessions or time slots.",
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Room A",
+      "tracks": [
+        1
+      ],
+      "subtitle": "Track 1 · Meditation, Mental Health, and Contemplative Science"
+    },
+    {
+      "id": "B",
+      "name": "Room B",
+      "tracks": [
+        2,
+        3
+      ],
+      "subtitle": "Track 2 · Philosophy of Language and the Indian Grammatical Tradition, followed by Track 3 · Modern Linguistic Theories and Contemporary Developments",
+      "note": "Tracks 2 and 3 are held sequentially in this room."
+    }
+  ],
+  "days": [
+    {
+      "weekday": "Friday",
+      "date": "February 19, 2027",
+      "label": "Common programme",
+      "hours": "",
+      "common": [
+        {
+          "time": "",
+          "title": "Conference inauguration and introduction to the Centre",
+          "details": ""
+        },
+        {
+          "time": "",
+          "title": "Opening keynote by Sant Rajinder Singh Ji Maharaj",
+          "details": ""
+        },
+        {
+          "time": "",
+          "title": "Joint poster presentations and welcome reception with refreshments",
+          "details": ""
+        }
+      ],
+      "rooms": {}
+    },
+    {
+      "weekday": "Saturday",
+      "date": "February 20, 2027",
+      "label": "Academic programme",
+      "hours": "Tentative hours: 9 AM–5 PM",
+      "rooms": {
+        "A": {
+          "sessions": [
+            {
+              "time": "",
+              "title": "Neuroscience of Meditation and Perception",
+              "chair": "",
+              "details": "",
+              "talks": []
+            },
+            {
+              "time": "",
+              "title": "Consciousness, Language and Contemplative Traditions",
+              "chair": "",
+              "details": "",
+              "talks": []
+            },
+            {
+              "time": "",
+              "title": "Computational Neuroscience and Emerging Technologies",
+              "chair": "",
+              "details": "",
+              "talks": []
+            },
+            {
+              "time": "",
+              "title": "Contributed oral presentations",
+              "chair": "",
+              "details": "",
+              "talks": []
+            }
+          ],
+          "tba": ""
+        },
+        "B": {
+          "sessions": [],
+          "tba": "Detailed session information for Tracks 2 and 3 will be announced shortly."
+        }
+      },
+      "common": [
+        {
+          "time": "",
+          "title": "Guided SOS meditation practice",
+          "details": ""
+        },
+        {
+          "time": "",
+          "title": "Lunch and tea breaks",
+          "details": ""
+        },
+        {
+          "time": "",
+          "title": "Joint poster reception",
+          "details": ""
+        }
+      ]
+    },
+    {
+      "weekday": "Sunday",
+      "date": "February 21, 2027",
+      "label": "Academic programme",
+      "hours": "Tentative hours: 9 AM–5 PM",
+      "rooms": {
+        "A": {
+          "sessions": [
+            {
+              "time": "",
+              "title": "Meditation and Clinical Applications",
+              "chair": "",
+              "details": "",
+              "talks": []
+            },
+            {
+              "time": "",
+              "title": "Mental Health, Resilience and Digital Well-being",
+              "chair": "",
+              "details": "",
+              "talks": []
+            },
+            {
+              "time": "",
+              "title": "Contemplative Education, Service and Human Flourishing",
+              "chair": "",
+              "details": "",
+              "talks": []
+            },
+            {
+              "time": "",
+              "title": "Contributed oral presentations",
+              "chair": "",
+              "details": "",
+              "talks": []
+            }
+          ],
+          "tba": ""
+        },
+        "B": {
+          "sessions": [],
+          "tba": "Detailed session information for Tracks 2 and 3 will be announced shortly."
+        }
+      },
+      "common": [
+        {
+          "time": "",
+          "title": "Interdisciplinary exchanges",
+          "details": ""
+        },
+        {
+          "time": "",
+          "title": "Lunch and tea breaks",
+          "details": ""
+        },
+        {
+          "time": "",
+          "title": "Joint poster reception",
+          "details": ""
+        },
+        {
+          "time": "",
+          "title": "Common closing session",
+          "details": ""
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Posters are expected to remain on display throughout the conference, subject to logistical arrangements.",
+    "Session order within each day will be announced with the detailed programme."
+  ]
+}

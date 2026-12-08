@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{conference_title}} · {{dates_display}} · IIT Madras</title>
+<meta name="description" content="Call for Abstracts: {{conference_title}}, {{dates_display}}, {{venue_short}}. Hosted by the {{host_centre}}. Abstract deadline {{abstract_deadline}}.">
+<link rel="canonical" href="{{site_url}}">
+<meta name="theme-color" content="#6b1d2a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{conference_title}}">
+<meta property="og:description" content="{{dates_display}} · {{venue_short}}. Call for Abstracts open — deadline {{abstract_deadline}}.">
+<meta property="og:url" content="{{site_url}}">
+<meta property="og:image" content="{{site_url}}assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.className += " js";</script>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+{{>jsonld}}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#home" aria-label="Conference home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5"/><circle cx="20" cy="20" r="11"/><circle cx="20" cy="20" r="2.6" class="dot"/></svg>
+      <span class="brand-text"><span class="brand-line1">IIT Madras · 2027</span><span class="brand-line2">Linguistic, Philosophical &amp; Spiritual Traditions of India</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#keynote">Keynote</a></li>
+        <li><a href="#speakers">Speakers</a></li>
+        <li><a href="#tracks">Tracks</a></li>
+        <li><a href="#call">Call for Abstracts</a></li>
+        <li><a href="#programme">Programme</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section id="home" class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">International Conference · {{format}}</p>
+      <h1 id="hero-title">International Conference on Linguistic, Philosophical, and Spiritual&nbsp;Traditions of&nbsp;India</h1>
+      <p class="hero-meta">
+        <span><strong>{{dates_display}}</strong></span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>{{venue_short}}</span>
+      </p>
+      <div class="hero-mobile-cta">
+        <p class="hero-mobile-deadline">Abstracts due <strong>{{abstract_deadline}}</strong> · rolling decisions</p>
+        {{>submit_button}}
+      </div>
+      <p class="hero-host">Hosted by the {{host_centre}}</p>
+    </div>
+    <aside class="hero-cfa" aria-labelledby="cfa-callout">
+      <h2 id="cfa-callout" class="cfa-label">Call for Abstracts</h2>
+      <dl class="cfa-facts">
+        <div><dt>Submission deadline</dt><dd>{{abstract_deadline}}{{>deadline_note}}</dd></div>
+        <div><dt>Decisions</dt><dd>Rolling review; no later than {{notification_latest}}</dd></div>
+      </dl>
+      <p class="cfa-small">Early submission is encouraged to facilitate travel planning.</p>
+      {{>submit_button}}
+      <p class="cfa-link"><a href="#call">Submission guidelines</a></p>
+    </aside>
+  </div>
+  <svg class="hero-figure" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="1">
+      <circle cx="400" cy="400" r="390" opacity=".35"/>
+      <circle cx="400" cy="400" r="300" opacity=".45"/>
+      <circle cx="400" cy="400" r="210" opacity=".55"/>
+      <circle cx="400" cy="400" r="120" opacity=".7"/>
+      <path d="M0 400 C 40 400, 60 380, 90 400 S 140 430, 170 400 S 210 340, 240 400 S 280 470, 310 400 S 350 300, 380 400 S 410 520, 440 400 S 480 320, 510 400 S 550 450, 580 400 S 620 380, 650 400 S 700 410, 800 400" stroke-width="1.6" opacity=".9"/>
+    </g>
+    <circle cx="400" cy="400" r="7" fill="currentColor"/>
+  </svg>
+</section>
+
+{{>announcements}}
+
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="wrap narrow-grid">
+    <header class="section-head">
+      <p class="kicker">About the Conference</p>
+      <h2 id="about-title">Ancient inquiry, contemporary science</h2>
+    </header>
+    <div class="prose">
+      <p class="lede">India has a rich intellectual and contemplative heritage, with millennia of systematic inquiry into the nature of mind, consciousness, language, and human experience.</p>
+      <p>Meditation has been practised in India for centuries, and the traditions that developed it also explored fundamental questions about language, perception, and the self. The Vedas, the Upaniṣads, and the grammarians Pāṇini and Bhartṛhari treated speech (<i lang="sa-Latn">śabda</i>) as bound up with the nature of reality and of knowing. Yoga, Vedānta, Nyāya, and Mīmāṃsā asked how a practitioner comes to know the self, how words refer, and how inner experience can be cultivated and communicated. Contemporary advances in neuroscience, psychology, medicine, cognitive science, technology, and linguistics offer new opportunities to investigate these questions.</p>
+      <p>With the establishment of the Sant Rajinder Singh Ji Maharaj Centre for Advanced Research on Spirituality, Science and Society at IIT Madras, this conference seeks to reinvigorate interest in contemplative sciences and India’s intellectual and spiritual traditions while fostering sustained interdisciplinary dialogue and research collaborations.</p>
+      <p>The conference brings together three complementary tracks, each exploring distinct yet interconnected questions about language, mind, consciousness, and human experience. National and international researchers will share contemporary findings and explore emerging questions together.</p>
+      <blockquote class="pull">
+        <p>A paper on attention and speech in meditative recitation might draw on neuroscience, Mīmāṃsā theories of sacred sound, and phonetics.</p>
+      </blockquote>
+      <p>Together, the three tracks provide an opportunity for researchers from different disciplines to exchange ideas and develop new collaborations. A study of how contemplative vocabulary travels across languages in India could combine translation studies with Bhartṛhari’s account of meaning. A discussion of ethics and the self might link Upaniṣadic thought, clinical research on well-being, and the place of contemplative practice in public education.</p>
+      <p>As part of the conference, participants will also have an opportunity to learn about and experience Science of Spirituality (SOS) meditation, a contemplative practice centred on focused attention and inward awareness. This experiential component will complement the academic presentations and provide opportunities for dialogue between researchers and contemplative practitioners.</p>
+      <p>We invite contributions from researchers across neuroscience, psychology, medicine, cognitive science, engineering, computer science, education, philosophy, linguistics, and related disciplines, and welcome empirical, theoretical, conceptual, methodological, and translational research, including studies of diverse meditation and contemplative traditions.</p>
+    </div>
+  </div>
+</section>
+
+<section id="keynote" class="section keynote" aria-labelledby="keynote-title">
+  <div class="wrap keynote-inner">
+    <div class="keynote-media">{{>keynote_photo}}</div>
+    <div class="keynote-text">
+      <p class="kicker">Opening Keynote · February 19, 2027</p>
+      <h2 id="keynote-title">Sant Rajinder Singh Ji Maharaj</h2>
+      <p class="keynote-desc">Internationally renowned spiritual teacher and distinguished alumnus of IIT Madras, whose vision inspired the establishment of the Centre for Advanced Research on Spirituality, Science and Society.</p>
+      <p class="keynote-note">The keynote address will be delivered during the inaugural session on the opening day of the conference.</p>
+    </div>
+  </div>
+</section>
+
+<section id="speakers" class="section" aria-labelledby="speakers-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="kicker">Invited Speakers</p>
+      <h2 id="speakers-title">Confirmed invited speakers</h2>
+      <p class="section-intro">The conference will feature invited presentations by national and international researchers and scholars working across contemplative science, neuroscience, mental health, philosophy, linguistics, and related disciplines. Confirmed speakers to date are listed below; <strong>additional speakers will be announced as confirmations are received.</strong></p>
+      <p class="titles-note">Presentation titles are preliminary and subject to change.</p>
+    </header>
+    {{>speakers}}
+  </div>
+</section>
+
+<section id="tracks" class="section tracks" aria-labelledby="tracks-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="kicker">Conference Tracks</p>
+      <h2 id="tracks-title">Three tracks, one conversation</h2>
+      <p class="section-intro">Each track explores distinct yet interconnected questions about language, mind, consciousness, and human experience. Cross-disciplinary contributions are particularly encouraged, but <strong>interdisciplinary work is not required</strong>: submissions focusing on questions within any single track are equally welcome. The subthemes below are <strong>illustrative rather than exhaustive</strong>; contributions addressing related questions and emerging areas of research are also welcome.</p>
+    </header>
+
+    <article class="track" id="track-1" aria-labelledby="track-1-title">
+      <div class="track-num" aria-hidden="true">1</div>
+      <div class="track-body">
+        <p class="track-label">Track 1</p>
+        <h3 id="track-1-title">Meditation, Mental Health, and Contemplative Science</h3>
+        <p>The scientific investigation of meditation has gained considerable momentum over the past several decades, bringing together researchers from neuroscience, psychology, medicine, engineering, cognitive science, and education. This track brings together national and international researchers to share contemporary findings, explore emerging scientific questions, and examine how contemplative practices can contribute to individual and societal well-being.</p>
+        <p>With invited speakers from academic and research institutions across India, the United States, and Germany, the programme will explore the scientific foundations of meditation, its clinical and educational applications, and emerging opportunities for studying contemplative practices through advances in science and technology. A distinctive feature will be the presentation of ongoing scientific research on Science of Spirituality (SOS) meditation alongside research from other contemplative traditions.</p>
+
+        <details class="disclosure" open>
+          <summary><span>Suggested subthemes for abstract submissions</span></summary>
+          <ol class="subthemes">
+            <li><strong>Meditation, Mental Health and Human Flourishing.</strong> Meditation-based interventions, stress, anxiety, depression, resilience, cognition, emotional regulation, and well-being.</li>
+            <li><strong>Neuroscience and Physiology of Meditation.</strong> Neuroimaging, EEG, brain dynamics, neuroplasticity, autonomic regulation, cardiovascular and respiratory physiology, biomarkers, and individual differences.</li>
+            <li><strong>Meditation, Consciousness and Contemplative Experience.</strong> Attention, awareness, consciousness, self, phenomenology, advanced meditative states, and relationships between subjective experience and neural and physiological measurements.</li>
+            <li><strong>Technology and the Future of Contemplative Practice.</strong> Wearable technologies, neurofeedback, biofeedback, artificial intelligence, computational approaches, human–computer interaction, digital interventions, and digital well-being.</li>
+            <li><strong>Contemplative Education and Society.</strong> Applications in schools, universities, workplaces, healthcare, and communities; social and emotional learning; public health; and societal well-being.</li>
+            <li><strong>Methods, Ethics and Frontiers in Contemplative Science.</strong> Experimental design, measurement, computational and first-person methods, reproducibility, research ethics, safety, translational challenges, and emerging directions.</li>
+          </ol>
+        </details>
+
+        <details class="disclosure">
+          <summary><span>Research highlights from the invited presentations</span></summary>
+          <p class="note">These areas are represented in the confirmed invited talks. They describe the invited programme and are not a limit on submitted abstracts.</p>
+          <ul class="highlights">
+            <li><strong>Neuroscience of meditation and consciousness:</strong> the effects of meditation on brain function, perceptual experience, and consciousness, including investigations of experienced meditators and comparative perspectives from modern neuroscience and traditional knowledge systems.</li>
+            <li><strong>Clinical applications and human health:</strong> the therapeutic potential of meditation in chronic pain, stress-related disorders, breast cancer care, and broader physical and psychological health, alongside mindfulness-based yoga practices.</li>
+            <li><strong>Artificial intelligence, technology, and contemplative science:</strong> the role of AI in scientific discovery and education, physiological monitoring of yogic practices, approaches to digital addiction, and the relationship between engagement with digital meditation platforms and well-being.</li>
+            <li><strong>Meditation, mental health, and resilience:</strong> the role of contemplative practices in promoting psychological well-being and mental resilience, including evidence from research conducted during the COVID-19 pandemic.</li>
+            <li><strong>Contemplative education and societal well-being:</strong> the integration of meditation and conscious living into higher education, and the connections between volunteering, selfless service, meditation, and personal development.</li>
+            <li><strong>Language, spirituality, and contemplative experience:</strong> relationships between language and meditation, connecting contemporary scientific inquiry with philosophical perspectives and traditional knowledge systems.</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <article class="track" id="track-2" aria-labelledby="track-2-title">
+      <div class="track-num" aria-hidden="true">2</div>
+      <div class="track-body">
+        <p class="track-label">Track 2</p>
+        <h3 id="track-2-title">Philosophy of Language and the Indian Grammatical Tradition</h3>
+        <p>This track returns to the foundations. It examines how Indian thinkers linked language to the self, to ethics, and to ultimate reality, and how their theories of meaning, the notion of <i lang="sa-Latn">sphoṭa</i>, and the idea of <i lang="sa-Latn">Śabda Brahman</i> bear on contemporary debates. It places these traditions in comparative dialogue with Wittgenstein, Heidegger, and Gadamer, and asks what Pāṇini’s grammar and the Prātiśākhya phonetic texts can tell us about structure and sound.</p>
+        <details class="disclosure">
+          <summary><span>Suggested subthemes for abstract submissions</span></summary>
+          <ul class="subthemes plain">
+            <li>Language, self (<i lang="sa-Latn">ātman</i>), and ethics in the Upaniṣads and later philosophies</li>
+            <li>Theories of meaning (<i lang="sa-Latn">vācaka-vācya</i>) in the Nyāya, Mīmāṃsā, and Vedānta schools</li>
+            <li>Pāṇini and the philosophy of language</li>
+            <li>Bhartṛhari’s ideas of <i lang="sa-Latn">Śabda Brahman</i> and <i lang="sa-Latn">Sphoṭa</i></li>
+            <li>Bhartṛhari and other linguistic philosophers</li>
+            <li>Language, reality, and self: Bhartṛhari and European thinkers such as Wittgenstein, Heidegger, and Gadamer</li>
+            <li>Language and philosophy in the Indian aesthetic tradition</li>
+            <li>Interrelationships between language, reality, and self in ancient Indian thought</li>
+            <li>Philosophy of language: comparative perspectives (Indian and Western)</li>
+            <li>Pāṇini’s <i lang="sa-Latn">Aṣṭādhyāyī</i> as a generative grammar antecedent to Chomsky</li>
+            <li>Prātiśākhya texts and phonetic innovations (<i lang="sa-Latn">śikṣā</i>)</li>
+            <li>Historical linguistics: Sanskrit–Prākrit evolution and Dravidian influences</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <article class="track" id="track-3" aria-labelledby="track-3-title">
+      <div class="track-num" aria-hidden="true">3</div>
+      <div class="track-body">
+        <p class="track-label">Track 3</p>
+        <h3 id="track-3-title">Modern Linguistic Theories and Contemporary Developments</h3>
+        <p>This track examines inherited ideas in the context of the linguistic ecology of contemporary India. It draws on research in multilingualism, language contact, orality, translation, and language policy, and on the reception of Indian knowledge in Europe. Papers may use fieldwork, corpus data, or experimental evidence to examine how language and cultural practice interact.</p>
+        <details class="disclosure">
+          <summary><span>Suggested subthemes for abstract submissions</span></summary>
+          <ul class="subthemes plain">
+            <li>Linguistic diversity of India</li>
+            <li>Language contact and convergence</li>
+            <li>Language planning and policy; language in and of education</li>
+            <li>Orality, heritage, and culture</li>
+            <li>Text and translation</li>
+            <li>Influence of Sanskrit in Europe</li>
+            <li>European scholarship on Indian traditions</li>
+            <li>Indian contributions to modern language studies</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="call" class="section call" aria-labelledby="call-title">
+  <div class="wrap call-grid">
+    <div class="call-main">
+      <header class="section-head">
+        <p class="kicker">Call for Abstracts</p>
+        <h2 id="call-title">Submit your research</h2>
+        <p class="section-intro">Abstracts are invited from faculty members, researchers, clinicians, postdoctoral fellows, graduate students, undergraduate students, and other scholars working in areas relevant to the conference themes.</p>
+      </header>
+
+      <div class="prose cfa-prose">
+        <h3>Research themes</h3>
+        <p>Submissions may address any of the <a href="#tracks">three conference tracks</a>. We welcome empirical, theoretical, conceptual, methodological, and translational research, including studies of diverse meditation and contemplative traditions, from disciplines including neuroscience, psychology, medicine, cognitive science, engineering, computer science, education, philosophy, and linguistics.</p>
+
+        <h3>Presentation formats</h3>
+        <ul>
+          <li><strong>Contributed oral presentations:</strong> 10 minutes of presentation followed by 5 minutes of discussion.</li>
+          <li><strong>Poster presentations:</strong> opportunities to present and discuss research with conference participants during dedicated poster sessions.</li>
+        </ul>
+        <p>Applicants may indicate their preferred format (oral presentation, poster presentation, or either) when submitting. Final decisions on acceptance and presentation format will be made by the conference review committee based on abstract quality, relevance, and programme availability. The conference will be held in person at IIT Madras.</p>
+
+        <h3>Format requirements</h3>
+        <ul class="checklist">
+          <li>Maximum length of one page</li>
+          <li>Minimum margins of 2.5&nbsp;cm (1&nbsp;inch)</li>
+          <li>Font size of at least 12&nbsp;points</li>
+          <li>Single spacing</li>
+          <li>PDF format</li>
+        </ul>
+
+        <h3>Content requirements</h3>
+        <p>The abstract should include:</p>
+        <ul>
+          <li>Presentation title</li>
+          <li>Full names and institutional affiliations of all authors</li>
+          <li>Identification of the presenting author</li>
+          <li>Corresponding author’s email address</li>
+          <li>Abstract text</li>
+          <li>Three to six keywords</li>
+        </ul>
+        <p><strong>Empirical research:</strong> clearly describe the research objectives, methodology, key findings (where available), and implications.</p>
+        <p><strong>Theoretical, conceptual, philosophical, and methodological contributions:</strong> clearly articulate the central research questions, arguments, approaches, and scholarly significance.</p>
+        <p>Research findings from ongoing studies, recently published work, preprints, or manuscripts under journal review may be submitted, with appropriate acknowledgment where applicable.</p>
+
+        <h3>Review</h3>
+        <p>Abstracts will be evaluated on their <strong>relevance, originality, scholarly rigour, and clarity</strong>. Abstracts are reviewed on a rolling basis; decisions will be communicated as soon as possible, and no later than {{notification_latest}}. Early submission is encouraged to allow sufficient time for travel planning.</p>
+
+        <h3>How to submit</h3>
+        <p>Complete the online submission form and upload your abstract as a PDF. You will be asked to indicate your primary conference track, a relevant research subtheme (optional), and your preferred presentation format.</p>
+        {{>submit_button}}
+        <p class="small">Difficulty accessing the form? Write to <a href="mailto:{{contact_email}}">{{contact_email}}</a>.</p>
+        {{>downloads}}
+
+        <h3 id="scholarships">Need-based scholarships</h3>
+        <p>Applicants requiring financial assistance may indicate their interest in need-based support through the abstract submission form. Support is subject to availability and review by the organisers. Further details will be communicated separately.</p>
+        {{>scholarship_info}}
+      </div>
+    </div>
+
+    <aside id="dates" class="dates-panel" aria-labelledby="dates-title">
+      <h3 id="dates-title">Important dates</h3>
+      <ol class="timeline">
+        <li><span class="t-date">{{abstract_deadline}}</span><span class="t-what">Abstract submission deadline{{>deadline_note}}</span></li>
+        <li><span class="t-date">Rolling basis</span><span class="t-what">Abstract acceptance notifications</span></li>
+        <li><span class="t-date">{{notification_latest}}</span><span class="t-what">Latest acceptance notification date</span></li>
+        <li><span class="t-date">{{dates_display}}</span><span class="t-what">Conference at IIT Madras</span></li>
+      </ol>
+      {{>submit_button}}
+    </aside>
+  </div>
+</section>
+
+<section id="programme" class="section" aria-labelledby="programme-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="kicker">Preliminary Programme</p>
+      <h2 id="programme-title">Three days at IIT Madras</h2>
+      <p class="section-intro">The conference opens with a common day for all participants. On February 20 and 21, two academic programmes run in parallel: <strong>Room A</strong> hosts Track 1, and <strong>Room B</strong> hosts Tracks 2 and 3 in sequence. Shared activities bring participants from all three tracks together each day.</p>
+    </header>
+    {{>programme}}
+  </div>
+</section>
+
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <header class="section-head">
+      <p class="kicker">Contact</p>
+      <h2 id="contact-title">Further information</h2>
+      <p class="section-intro">For questions about abstract submissions or conference participation, please write to the conference organisers.</p>
+    </header>
+    <dl class="contact-list">
+      <div><dt>Email</dt><dd><a href="mailto:{{contact_email}}?subject=IIT%20Madras%20Conference%202027">{{contact_email}}</a></dd></div>
+      <div><dt>Venue</dt><dd>{{venue_full}}</dd></div>
+      <div><dt>Host</dt><dd>{{host_centre}}<br>{{host_department}}</dd></div>
+      <div><dt>Centre website</dt><dd><a href="{{centre_website}}" rel="noopener">hss.iitm.ac.in/centre-advanced-research-spirituality-science-society</a></dd></div>
+      <div><dt>Abstracts</dt><dd><a href="{{submission_url}}" target="_blank" rel="noopener">Online submission form<span class="visually-hidden"> (opens in a new tab)</span></a> · deadline {{abstract_deadline}}</dd></div>
+      {{>practical}}
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-title">{{conference_title}}</p>
+    <p>{{dates_display}} · {{venue_full}}</p>
+    <p>Organised by the {{host_centre}}.</p>
+    <p class="footer-meta">Last updated {{last_updated}} · <a href="#home">Back to top</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
