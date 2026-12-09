@@ -39,6 +39,14 @@ def submit_button(c):
     return f'<p class="closed-msg">{e(c["submission_closed_message"])}</p>'
 
 
+def header_cta(c):
+    if not c.get("submission_open", True):
+        return ""
+    return (f'<a class="header-cta" href="{e(c["submission_url"])}" target="_blank" rel="noopener">'
+            f'Submit<span class="header-cta-long"> Abstract</span>'
+            f'<span class="visually-hidden"> (opens in a new tab)</span></a>')
+
+
 def deadline_note(c):
     n = c.get("deadline_note", "").strip()
     return f' <span class="deadline-note">({e(n)})</span>' if n else ""
@@ -73,9 +81,12 @@ def downloads(c):
 
 def practical(c):
     p = c.get("practical_info", {})
+    items = [("registration", "Registration"), ("travel", "Travel"), ("accommodation", "Accommodation")]
+    if not any((p.get(k) or "").strip() for k, _ in items):
+        # Nothing announced yet: one combined row instead of three identical ones
+        return "<div><dt>Registration, travel &amp; accommodation</dt><dd>Details will be announced.</dd></div>"
     rows = []
-    for key, label in [("registration", "Registration"), ("travel", "Travel"),
-                       ("accommodation", "Accommodation")]:
+    for key, label in items:
         txt = (p.get(key) or "").strip()
         rows.append(f"<div><dt>{label}</dt><dd>{e(txt) if txt else 'Details will be announced.'}</dd></div>")
     return "\n      ".join(rows)
@@ -246,6 +257,7 @@ def main():
 
     blocks = {
         "submit_button": submit_button(c),
+        "header_cta": header_cta(c),
         "deadline_note": deadline_note(c),
         "announcements": announcements(c),
         "downloads": downloads(c),

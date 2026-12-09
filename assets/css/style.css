@@ -53,21 +53,32 @@ p { margin: 0 0 1em; }
 .brand-mark { width: 34px; height: 34px; flex: none; fill: none; stroke: var(--maroon); stroke-width: 1.4; }
 .brand-mark .dot { fill: var(--gold); stroke: none; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
-.brand-line1 { font-family: var(--sans); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--maroon); }
-.brand-line2 { font-family: var(--serif); font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-line1 { white-space: nowrap; font-family: var(--sans); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--maroon); }
+.brand-line2 { display: none; } /* full title is in the hero; the header keeps room for the Submit button */
 
 .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
 .site-nav a {
-  display: block; padding: 8px 10px; font-size: .9rem; font-weight: 600;
+  display: block; white-space: nowrap; padding: 8px 10px; font-size: .9rem; font-weight: 600;
   color: var(--ink-soft); text-decoration: none; border-bottom: 2px solid transparent;
 }
 .site-nav a:hover, .site-nav a[aria-current="true"] { color: var(--maroon); border-bottom-color: var(--gold); }
 .nav-toggle { display: none; }
+.header-cta {
+  flex: none; display: inline-block; padding: 8px 14px;
+  background: var(--maroon); color: #fff; text-decoration: none; font-weight: 700; font-size: .88rem; letter-spacing: .02em;
+  border: 1px solid var(--maroon); white-space: nowrap;
+}
+.header-cta:hover { background: var(--maroon-deep); color: #fff; text-decoration: none; }
+@media (max-width: 1180px) { .header-cta-long { display: none; } .site-nav a { padding: 8px 7px; } }
 
-@media (max-width: 1080px) {
+@media (max-width: 1280px) {
   .brand-line2 { display: none; }
 }
 @media (max-width: 900px) {
+  .brand { margin-right: auto; }
+  .header-cta { order: 2; }
+  .nav-toggle { order: 3; }
+  .header-inner { gap: 10px; }
   .nav-toggle {
     display: inline-flex; align-items: center; gap: 10px;
     background: none; border: 1px solid var(--rule); color: var(--ink);
@@ -87,17 +98,16 @@ p { margin: 0 0 1em; }
   }
   .site-nav ul { flex-direction: column; padding: 8px var(--gutter) 16px; }
   .site-nav a { padding: 12px 4px; font-size: 1rem; border-bottom: 1px solid var(--ivory-deep); }
-  .brand-line2 { display: block; font-size: .95rem; }
 }
 /* Without JavaScript the menu is always shown, in normal flow */
 @media (max-width: 900px) {
   html:not(.js) .nav-toggle { display: none; }
   html:not(.js) .header-inner { flex-wrap: wrap; padding-bottom: 8px; }
-  html:not(.js) .site-nav { position: static; box-shadow: none; border: 0; background: none; width: 100%; }
+  html:not(.js) .site-nav { order: 4; position: static; box-shadow: none; border: 0; background: none; width: 100%; }
   html:not(.js) .site-nav ul { flex-direction: row; flex-wrap: wrap; padding: 0; }
   html:not(.js) .site-nav a { border: 0; padding: 4px 8px; font-size: .9rem; }
 }
-@media (max-width: 480px) { .brand-line2 { display: none; } }
+@media (max-width: 360px) { .brand-text { display: none; } }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -150,6 +160,7 @@ p { margin: 0 0 1em; }
 .btn:hover { background: var(--maroon-deep); color: #fff; text-decoration: none; }
 .btn-arrow { font-weight: 400; }
 .hero-cfa .btn { width: 100%; justify-content: center; }
+@media (max-width: 960px) { .hero-cfa .btn-row { display: none; } }
 .closed-msg { font-weight: 600; color: var(--maroon); }
 
 /* ---------- Announcements ---------- */
@@ -206,8 +217,11 @@ i[lang] { font-style: italic; }
   border-bottom: 2px solid var(--maroon); display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline;
 }
 .sp-track-num { font-family: var(--sans); font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-text); }
-.speaker-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 40px clamp(20px, 3vw, 36px); }
-.speaker { min-width: 0; }
+.speaker-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 clamp(20px, 3vw, 36px); }
+/* Each tile spans 4 shared rows (portrait, name, affiliation, title) so these line up across a row.
+   Browsers without subgrid simply stack each tile as before. */
+.speaker { min-width: 0; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; padding-bottom: 40px; }
+@supports not (grid-template-rows: subgrid) { .speaker { display: block; } }
 /* Circular portraits: image clipped by CSS; thin double ring in gold.
    Per-speaker framing via --pos (object-position) and --zoom (scale), set from speakers.json. */
 .sp-portrait {
@@ -354,7 +368,8 @@ ol.subthemes li::marker { font-family: var(--serif); font-weight: 600; color: va
 }
 @media (max-width: 720px) {
   body { font-size: 1rem; }
-  .speaker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .speaker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  .speaker { padding-bottom: 28px; }
   .sp-name { font-size: 1.12rem; }
   .talk { font-size: .98rem; }
   .sp-portrait { --size: 128px; }
