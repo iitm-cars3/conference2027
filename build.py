@@ -19,8 +19,7 @@ OUT = ROOT / "_site"
 
 TRACKS = {
     1: "Meditation, Mental Health, and Contemplative Science",
-    2: "Philosophy of Language and the Indian Grammatical Tradition",
-    3: "Modern Linguistic Theories and Contemporary Developments",
+    2: "Philosophy of Language, Indian Knowledge Traditions, and Contemporary Linguistics",
 }
 
 e = html.escape
@@ -157,7 +156,7 @@ def speakers_html(data):
     sp = data["speakers"]
     for s in sp:
         if s.get("track") not in TRACKS:
-            sys.exit(f"speakers.json: {s.get('name')!r} has track {s.get('track')!r}; use 1, 2 or 3")
+            sys.exit(f"speakers.json: {s.get('name')!r} has track {s.get('track')!r}; use 1 or 2")
     out = []
     for n, title in TRACKS.items():
         group = sorted((s for s in sp if s["track"] == n),

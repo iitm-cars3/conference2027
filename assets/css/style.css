@@ -273,6 +273,8 @@ i[lang] { font-style: italic; }
 .subthemes li, .highlights li { margin-bottom: 10px; padding-left: 4px; }
 ol.subthemes li::marker { font-family: var(--serif); font-weight: 600; color: var(--gold-text); }
 .subthemes.plain { columns: 2; column-gap: 40px; }
+.subtheme-group { font-size: 1.15rem; color: var(--maroon); margin: 8px 0 12px; }
+.subtheme-group + .subthemes { margin-bottom: 24px; }
 .subthemes.plain li { break-inside: avoid; }
 
 /* ---------- Call for abstracts ---------- */

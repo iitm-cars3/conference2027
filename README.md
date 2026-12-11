@@ -73,7 +73,7 @@ Each speaker in `content/speakers.json` looks like this:
   "photo_alt": "Jane Doe"
 }
 ```
-- **track**: `1`, `2` or `3`. Speakers are grouped by track and sorted alphabetically by `sort_name` (surname). Tracks with no speakers show "Invited speakers for this track will be announced soon."
+- **track**: `1` or `2`. Speakers are grouped by track and sorted alphabetically by `sort_name` (surname). Tracks with no speakers show "Invited speakers for this track will be announced soon."
 - **talk_title**: leave as `""` to show "Title to be announced". A single note above the list says titles are preliminary.
 - Optional fields (`academic_title`, `position`, `photo`) can be left as `""`.
 - Photos display as circles (cropped by CSS; the files themselves stay square). To adjust framing, set `"photo_zoom"` (e.g. `1.2` enlarges the face) and `"photo_position"` (e.g. `"50% 30%"`: the point that stays fixed while zooming, usually the face). Leave both empty for the default.
@@ -106,7 +106,7 @@ Fill in the matching text under `practical_info` in `config.json`. Empty values 
 ### Update the programme
 Everything in the Programme section comes from `content/programme.json`:
 - `status_note`: the "preliminary, subject to change" banner. Edit or empty it once the programme is final.
-- `rooms`: the parallel rooms (currently Room A = Track 1; Room B = Tracks 2 and 3 in sequence).
+- `rooms`: the parallel rooms (currently Room A = Track 1; Room B = Track 2).
 - `days`: one entry per day, each with `common` (activities for all participants) and `rooms` (parallel sessions, keyed by room id `"A"` / `"B"`). A day with no `rooms` (e.g. February 19) is shown as a common programme.
 
 Each session looks like this; every field except `title` may be left empty:
@@ -121,7 +121,7 @@ Each session looks like this; every field except `title` may be left empty:
   ]
 }
 ```
-To publish the Track 2 and Track 3 schedule, add sessions to the `"B"` room for each day and set its `tba` to `""`. Common activities take `time`, `title` and `details`. Sessions appear in the order listed.
+To publish the Track 2 schedule, add sessions to the `"B"` room for each day and set its `tba` to `""`. Common activities take `time`, `title` and `details`. Sessions appear in the order listed.
 
 ### Update the "Last updated" date
 Change `last_updated` in `config.json` whenever you publish a significant change.

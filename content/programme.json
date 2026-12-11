@@ -14,11 +14,9 @@
       "id": "B",
       "name": "Room B",
       "tracks": [
-        2,
-        3
+        2
       ],
-      "subtitle": "Track 2 · Philosophy of Language and the Indian Grammatical Tradition, followed by Track 3 · Modern Linguistic Theories and Contemporary Developments",
-      "note": "Tracks 2 and 3 are held sequentially in this room."
+      "subtitle": "Track 2 · Philosophy of Language, Indian Knowledge Traditions, and Contemporary Linguistics"
     }
   ],
   "days": [
@@ -87,7 +85,7 @@
         },
         "B": {
           "sessions": [],
-          "tba": "Detailed session information for Tracks 2 and 3 will be announced shortly."
+          "tba": "The detailed Track 2 programme will be announced shortly."
         }
       },
       "common": [
@@ -149,7 +147,7 @@
         },
         "B": {
           "sessions": [],
-          "tba": "Detailed session information for Tracks 2 and 3 will be announced shortly."
+          "tba": "The detailed Track 2 programme will be announced shortly."
         }
       },
       "common": [

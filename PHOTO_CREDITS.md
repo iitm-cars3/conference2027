@@ -36,3 +36,19 @@ All images were cropped to a square (keynote: 4:5) and recompressed as JPEG; non
 When a speaker approves a photo or sends a replacement, update the Permission basis column.
 
 Arnav Bhavsar's photo was supplied as a background-removed cutout and placed on a plain warm-ivory background.
+
+## Track 2 (added December 10, 2026)
+
+| Speaker | File | Source | Credit | Permission basis |
+|---|---|---|---|---|
+| Sebastian Alackapally | `assets/img/speakers/sebastian-alackapally.jpg` | Supplied by organisers; expected source https://dvk.in/departments/Philosophy/faculty/alackapally (not byte-verified) | Not stated | Supplied by the conference organisers from a public institutional profile; reuse permission to be confirmed with the speaker |
+| Milind Brahme | `assets/img/speakers/milind-brahme.jpg` | https://hss.iitm.ac.in/milind-brahme/ (identical to image on official page) | Not stated | Supplied by the conference organisers from a public institutional profile; reuse permission to be confirmed with the speaker |
+| P. M. Girish | `assets/img/speakers/pm-girish.jpg` | https://www.unom.ac.in/webportal/uploads/faculty/20556.jpg (identical to official profile image) | Not stated | Supplied by the conference organisers from a public institutional profile; reuse permission to be confirmed with the speaker |
+| K. S. Kannan | `assets/img/speakers/ks-kannan.jpg` | Supplied by organisers; source not recorded | Not stated | Supplied by the conference organisers from a public institutional profile; reuse permission to be confirmed with the speaker |
+| Malhar A. Kulkarni | `assets/img/speakers/malhar-kulkarni.jpg` | Supplied by organisers; expected source IIT Bombay / Amrita conference profile (not byte-verified) | Not stated | Supplied by the conference organisers from a public institutional profile; reuse permission to be confirmed with the speaker |
+| Avinash Pandey | `assets/img/speakers/avinash-pandey.jpg` | Supplied by organisers; expected source https://mumbailinguisticcircle.com/faculty/ (larger version, not byte-verified) | Not stated | Supplied by the conference organisers from a public institutional profile; reuse permission to be confirmed with the speaker |
+| Ankur Ranjan | `assets/img/speakers/ankur-ranjan.jpg` | BIT Mesra official faculty profile image (identical) | Not stated | Supplied by the conference organisers from a public institutional profile; reuse permission to be confirmed with the speaker |
+| Shishir Saxena | `assets/img/speakers/shishir-saxena.jpg` | https://ahduni.edu.in/academics/schools-centres/school-of-arts-and-sciences/faculty/shishir-saxena/ (identical to official profile image) | Not stated | Supplied by the conference organisers from a public institutional profile; reuse permission to be confirmed with the speaker |
+| Ajay Kumar Verma | `assets/img/speakers/ajay-kumar-verma.jpg` | https://www.jnu.ac.in/index.php/content/ajayverma (identical to official profile image) | Not stated | Supplied by the conference organisers from a public institutional profile; reuse permission to be confirmed with the speaker |
+
+No photograph published yet (initials placeholder): Manjushree Hegde (identity of candidate photo not yet confirmed), Punnappurath Madhavan, Muhammedali P. P., S. Panneerselvam, R. C. Pradhan, K. S. Radhakrishnan, C. Rajendran.
