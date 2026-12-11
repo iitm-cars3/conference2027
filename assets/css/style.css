@@ -218,9 +218,9 @@ i[lang] { font-style: italic; }
 }
 .sp-track-num { font-family: var(--sans); font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-text); }
 .speaker-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 clamp(20px, 3vw, 36px); }
-/* Each tile spans 4 shared rows (portrait, name, affiliation, title) so these line up across a row.
+/* Each tile spans 5 shared rows (portrait, name, designation, affiliation, title) so these line up across a row.
    Browsers without subgrid simply stack each tile as before. */
-.speaker { min-width: 0; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; padding-bottom: 40px; }
+.speaker { min-width: 0; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; padding-bottom: 40px; }
 @supports not (grid-template-rows: subgrid) { .speaker { display: block; } }
 /* Circular portraits: image clipped by CSS; thin double ring in gold.
    Per-speaker framing via --pos (object-position) and --zoom (scale), set from speakers.json. */
@@ -244,9 +244,10 @@ i[lang] { font-style: italic; }
 }
 .keynote-photo.placeholder { display: flex; align-items: center; justify-content: center; }
 .sp-name { font-size: 1.3rem; font-weight: 600; margin-bottom: 4px; }
+.sp-role { font-size: .9rem; line-height: 1.45; font-weight: 600; color: var(--ink); margin: 0 0 2px; }
 .sp-aff { font-size: .9rem; line-height: 1.45; color: var(--ink-soft); margin: 0 0 8px; }
 .talk { margin: 0; font-family: var(--serif); font-size: 1.05rem; line-height: 1.35; font-style: italic; color: var(--ink); padding-top: 8px; border-top: 1px solid var(--rule); }
-.talk.tba { color: var(--ink-soft); font-style: normal; font-family: var(--sans); font-size: .88rem; }
+.talk.tba { color: var(--ink-soft); font-style: italic; }
 .tba-track { color: var(--ink-soft); font-style: italic; margin: 0; }
 .more-soon { margin-top: 44px; font-family: var(--serif); font-size: 1.2rem; color: var(--maroon); }
 

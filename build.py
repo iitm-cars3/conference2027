@@ -139,16 +139,15 @@ def speaker_item(s):
     name = e(s["name"])
     if s.get("academic_title"):
         name = f'{e(s["academic_title"])} {name}'
-    lines = []
-    if s.get("position"):
-        lines.append(e(s["position"]))
+    role = e(s.get("position") or "")
     aff = ", ".join(x for x in [s.get("affiliation", ""), s.get("country", "")] if x)
-    if aff:
-        lines.append(e(aff))
     t = (s.get("talk_title") or "").strip()
-    talk = f'<p class="talk">{e(t)}</p>' if t else ""  # omitted until a title is provided
+    talk = (f'<p class="talk">{e(t)}</p>' if t
+            else '<p class="talk tba">Title to be announced</p>')
+    # Five rows shared across a grid row: portrait, name, designation, affiliation, title
     return (f'<li class="speaker">{speaker_portrait(s)}'
-            f'<h4 class="sp-name">{name}</h4><p class="sp-aff">{"<br>".join(lines)}</p>{talk}</li>')
+            f'<h4 class="sp-name">{name}</h4><p class="sp-role">{role}</p>'
+            f'<p class="sp-aff">{e(aff)}</p>{talk}</li>')
 
 
 def speakers_html(data):
