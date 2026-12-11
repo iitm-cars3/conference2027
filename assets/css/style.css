@@ -273,8 +273,14 @@ i[lang] { font-style: italic; }
 .subthemes li, .highlights li { margin-bottom: 10px; padding-left: 4px; }
 ol.subthemes li::marker { font-family: var(--serif); font-weight: 600; color: var(--gold-text); }
 .subthemes.plain { columns: 2; column-gap: 40px; }
-.subtheme-group { font-size: 1.15rem; color: var(--maroon); margin: 8px 0 12px; }
-.subtheme-group + .subthemes { margin-bottom: 24px; }
+/* Expanded sub-themes: same heading hierarchy in both tracks */
+.subthemes-title {
+  font-family: var(--sans); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gold-text); margin: 28px 0 14px; padding-top: 18px; border-top: 1px solid var(--rule); max-width: 80ch;
+}
+.subtheme-group { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; color: var(--maroon); margin: 0 0 10px; }
+.subtheme-group + .subthemes { margin-bottom: 26px; }
+.track-body > .subthemes { max-width: 80ch; }
 .subthemes.plain li { break-inside: avoid; }
 
 /* ---------- Call for abstracts ---------- */
