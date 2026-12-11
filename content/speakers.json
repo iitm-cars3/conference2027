@@ -262,11 +262,10 @@
       "country": "India",
       "track": 2,
       "talk_title": "",
-      "photo": "",
-      "photo_alt": "",
+      "photo": "assets/img/speakers/sebastian-alackapally.jpg",
+      "photo_alt": "Photograph of Sebastian Alackapally",
       "photo_position": "50% 25%",
-      "photo_zoom": 1.1,
-      "pending_photo": "sebastian-alackapally.jpg"
+      "photo_zoom": 1.1
     },
     {
       "name": "Milind Brahme",
@@ -277,11 +276,10 @@
       "country": "India",
       "track": 2,
       "talk_title": "",
-      "photo": "",
-      "photo_alt": "",
+      "photo": "assets/img/speakers/milind-brahme.jpg",
+      "photo_alt": "Photograph of Milind Brahme",
       "photo_position": "",
-      "photo_zoom": "",
-      "pending_photo": "milind-brahme.jpg"
+      "photo_zoom": ""
     },
     {
       "name": "P. M. Girish",
@@ -292,11 +290,10 @@
       "country": "India",
       "track": 2,
       "talk_title": "",
-      "photo": "",
-      "photo_alt": "",
+      "photo": "assets/img/speakers/pm-girish.jpg",
+      "photo_alt": "Photograph of P. M. Girish",
       "photo_position": "",
-      "photo_zoom": "",
-      "pending_photo": "pm-girish.jpg"
+      "photo_zoom": ""
     },
     {
       "name": "Manjushree Hegde",
@@ -321,11 +318,10 @@
       "country": "India",
       "track": 2,
       "talk_title": "",
-      "photo": "",
-      "photo_alt": "",
+      "photo": "assets/img/speakers/ks-kannan.jpg",
+      "photo_alt": "Photograph of K. S. Kannan",
       "photo_position": "40% 18%",
-      "photo_zoom": 1.25,
-      "pending_photo": "ks-kannan.jpg"
+      "photo_zoom": 1.25
     },
     {
       "name": "Malhar A. Kulkarni",
@@ -336,11 +332,10 @@
       "country": "India",
       "track": 2,
       "talk_title": "",
-      "photo": "",
-      "photo_alt": "",
+      "photo": "assets/img/speakers/malhar-kulkarni.jpg",
+      "photo_alt": "Photograph of Malhar A. Kulkarni",
       "photo_position": "50% 0%",
-      "photo_zoom": 1.5,
-      "pending_photo": "malhar-kulkarni.jpg"
+      "photo_zoom": 1.5
     },
     {
       "name": "Punnappurath Madhavan",
@@ -379,11 +374,10 @@
       "country": "India",
       "track": 2,
       "talk_title": "",
-      "photo": "",
-      "photo_alt": "",
+      "photo": "assets/img/speakers/avinash-pandey.jpg",
+      "photo_alt": "Photograph of Avinash Pandey",
       "photo_position": "50% 18%",
-      "photo_zoom": 1.3,
-      "pending_photo": "avinash-pandey.jpg"
+      "photo_zoom": 1.3
     },
     {
       "name": "S. Panneerselvam",
@@ -450,11 +444,10 @@
       "country": "India",
       "track": 2,
       "talk_title": "",
-      "photo": "",
-      "photo_alt": "",
+      "photo": "assets/img/speakers/ankur-ranjan.jpg",
+      "photo_alt": "Photograph of Ankur Ranjan",
       "photo_position": "50% 38%",
-      "photo_zoom": 1.45,
-      "pending_photo": "ankur-ranjan.jpg"
+      "photo_zoom": 1.45
     },
     {
       "name": "Shishir Saxena",
@@ -465,11 +458,10 @@
       "country": "India",
       "track": 2,
       "talk_title": "",
-      "photo": "",
-      "photo_alt": "",
+      "photo": "assets/img/speakers/shishir-saxena.jpg",
+      "photo_alt": "Photograph of Shishir Saxena",
       "photo_position": "50% 18%",
-      "photo_zoom": 1.45,
-      "pending_photo": "shishir-saxena.jpg"
+      "photo_zoom": 1.45
     },
     {
       "name": "Ajay Kumar Verma",
@@ -480,11 +472,10 @@
       "country": "India",
       "track": 2,
       "talk_title": "",
-      "photo": "",
-      "photo_alt": "",
+      "photo": "assets/img/speakers/ajay-kumar-verma.jpg",
+      "photo_alt": "Photograph of Ajay Kumar Verma",
       "photo_position": "50% 22%",
-      "photo_zoom": 1.4,
-      "pending_photo": "ajay-kumar-verma.jpg"
+      "photo_zoom": 1.4
     }
   ]
 }
