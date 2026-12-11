@@ -146,8 +146,7 @@ def speaker_item(s):
     if aff:
         lines.append(e(aff))
     t = (s.get("talk_title") or "").strip()
-    talk = (f'<p class="talk">{e(t)}</p>' if t
-            else '<p class="talk tba">Title to be announced</p>')
+    talk = f'<p class="talk">{e(t)}</p>' if t else ""  # omitted until a title is provided
     return (f'<li class="speaker">{speaker_portrait(s)}'
             f'<h4 class="sp-name">{name}</h4><p class="sp-aff">{"<br>".join(lines)}</p>{talk}</li>')
 

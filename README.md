@@ -74,7 +74,7 @@ Each speaker in `content/speakers.json` looks like this:
 }
 ```
 - **track**: `1` or `2`. Speakers are grouped by track and sorted alphabetically by `sort_name` (surname). Tracks with no speakers show "Invited speakers for this track will be announced soon."
-- **talk_title**: leave as `""` to show "Title to be announced". A single note above the list says titles are preliminary.
+- **talk_title**: leave as `""` to omit the title line. A single note above the speaker grids says the roster and titles are preliminary.
 - Optional fields (`academic_title`, `position`, `photo`) can be left as `""`.
 - Photos display as circles (cropped by CSS; the files themselves stay square). To adjust framing, set `"photo_zoom"` (e.g. `1.2` enlarges the face) and `"photo_position"` (e.g. `"50% 30%"`: the point that stays fixed while zooming, usually the face). Leave both empty for the default.
 - To remove a speaker, delete their `{ ... }` block and the comma before or after it.
@@ -84,6 +84,9 @@ Each speaker in `content/speakers.json` looks like this:
 Use only photographs the speaker has approved, and record the source and permission in `PHOTO_CREDITS.md` first. Speakers without a photo automatically get a neutral placeholder with their initials. Crop to a square, resize to about 320 × 320 px, save as JPEG (quality ~80, ideally under 60 KB), put it in `assets/img/speakers/` with a lowercase hyphenated name (e.g. `jane-doe.jpg`), and set `"photo"` to `"assets/img/speakers/jane-doe.jpg"`.
 
 On macOS you can resize with: `sips -Z 320 photo.jpg --out assets/img/speakers/jane-doe.jpg`
+
+### Photos awaiting permission
+Some speakers have a prepared photo that is not yet published (field `pending_photo` in `speakers.json`; see `PHOTO_CREDITS.md`). When permission arrives, copy that file into `assets/img/speakers/`, set `"photo": "assets/img/speakers/<file>"`, and record the permission in `PHOTO_CREDITS.md`.
 
 ### Keynote photograph
 Put an approved portrait-format image (4:5, about 800 × 1000 px, under 150 KB) at `assets/img/keynote.jpg` and set `"keynote_photo": "assets/img/keynote.jpg"` in `config.json`.
