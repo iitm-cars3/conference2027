@@ -50,5 +50,9 @@ Arnav Bhavsar's photo was supplied as a background-removed cutout and placed on 
 | Ankur Ranjan | `assets/img/speakers/ankur-ranjan.jpg` | BIT Mesra official faculty profile image (identical) | Not stated | Permission confirmed by the conference organisers (December 10, 2026) |
 | Shishir Saxena | `assets/img/speakers/shishir-saxena.jpg` | https://ahduni.edu.in/academics/schools-centres/school-of-arts-and-sciences/faculty/shishir-saxena/ (identical to official profile image) | Not stated | Permission confirmed by the conference organisers (December 10, 2026) |
 | Ajay Verma | `assets/img/speakers/ajay-kumar-verma.jpg` | https://www.jnu.ac.in/index.php/content/ajayverma (identical to official profile image) | Not stated | Permission confirmed by the conference organisers (December 10, 2026) |
+| Manjushree Hegde | `assets/img/speakers/manjushree-hegde.jpg` | Supplied by organisers (December 10, 2026); source not recorded | Not stated | Permission confirmed by the conference organisers (December 10, 2026) |
+| S. Panneerselvam | `assets/img/speakers/s-panneerselvam.jpg` | Supplied by organisers (December 10, 2026); source not recorded | Not stated | Permission confirmed by the conference organisers (December 10, 2026) |
+| K. S. Radhakrishnan | `assets/img/speakers/ks-radhakrishnan.jpg` | Supplied by organisers (December 10, 2026); source not recorded | Not stated | Permission confirmed by the conference organisers (December 10, 2026) |
+| C. Rajendran | `assets/img/speakers/c-rajendran.jpg` | Supplied by organisers (December 10, 2026); source not recorded | Not stated | Permission confirmed by the conference organisers (December 10, 2026) |
 
-No candidate photograph yet: Manjushree Hegde (candidate photo held: identity not confirmed), Punnappurath Madhavan, Muhammedali P. P., S. Panneerselvam, R. C. Pradhan, K. S. Radhakrishnan, C. Rajendran.
+No photograph yet: Punnappurath Madhavan, Muhammedali P. P., R. C. Pradhan.

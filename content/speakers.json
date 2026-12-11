@@ -304,8 +304,8 @@
       "country": "India",
       "track": 2,
       "talk_title": "",
-      "photo": "",
-      "photo_alt": "",
+      "photo": "assets/img/speakers/manjushree-hegde.jpg",
+      "photo_alt": "Photograph of Manjushree Hegde",
       "photo_position": "",
       "photo_zoom": ""
     },
@@ -388,8 +388,8 @@
       "country": "India",
       "track": 2,
       "talk_title": "",
-      "photo": "",
-      "photo_alt": "",
+      "photo": "assets/img/speakers/s-panneerselvam.jpg",
+      "photo_alt": "Photograph of S. Panneerselvam",
       "photo_position": "",
       "photo_zoom": ""
     },
@@ -416,10 +416,10 @@
       "country": "India",
       "track": 2,
       "talk_title": "",
-      "photo": "",
-      "photo_alt": "",
-      "photo_position": "",
-      "photo_zoom": ""
+      "photo": "assets/img/speakers/ks-radhakrishnan.jpg",
+      "photo_alt": "Photograph of K. S. Radhakrishnan",
+      "photo_position": "55% 30%",
+      "photo_zoom": 1.3
     },
     {
       "name": "C. Rajendran",
@@ -430,8 +430,8 @@
       "country": "India",
       "track": 2,
       "talk_title": "",
-      "photo": "",
-      "photo_alt": "",
+      "photo": "assets/img/speakers/c-rajendran.jpg",
+      "photo_alt": "Photograph of C. Rajendran",
       "photo_position": "",
       "photo_zoom": ""
     },
