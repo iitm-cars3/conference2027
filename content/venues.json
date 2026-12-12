@@ -23,10 +23,10 @@
       "city": "Chennai, India",
       "site_note": "",
       "rooms": [
-        "HSB-356 — Mahatma Hall, second floor",
-        "HSB-337 — Second floor"
+        "Track 1 — Mahatma Hall (HSB-356), second floor, adjacent to the Sant Rajinder Singh Ji Maharaj Centre",
+        "Track 2 — HSB-337, second floor"
       ],
-      "note": "These two rooms will host the parallel academic tracks. Room assignments for each track will be announced.",
+      "note": "",
       "map_query": "12.9903705,80.2318035",
       "map_link": "https://www.google.com/maps/search/?api=1&query=Humanities%20and%20Sciences%20Block%2C%20IIT%20Madras%2C%20Chennai"
     }

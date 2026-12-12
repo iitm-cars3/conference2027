@@ -133,7 +133,7 @@ Change `last_updated` in `config.json` whenever you publish a significant change
 
 - `content/committee.json`: committee members, shown in the order listed with equal prominence (no leadership roles). Fields as for speakers: `name`, `position` (verified designation only), `affiliation`, `country`, `photo`, `photo_alt`, `photo_position`, `photo_zoom`. Committee photos live in `assets/img/committee/`.
 - `content/venues.json`: one entry per venue (`dates`, `purpose`, `name`, `site`, `city`, optional `site_note`, `rooms`, `note`). `map_query` holds the verified coordinates used for the embedded map; `map_link` is the "Open in Google Maps" link.
-- When the HSB room for each track is confirmed, set each room's `note` in `content/programme.json` (e.g. `"HSB-356 · Mahatma Hall"`) and update the `note` in `venues.json`.
+- Room per track: each room's `note` in `content/programme.json`, the `rooms` list in `venues.json`, and the `track-venue` lines in the Tracks section of `src/index.template.html`. Change all three together.
 
 ## Deployment
 
