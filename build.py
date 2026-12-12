@@ -169,6 +169,39 @@ def speakers_html(data):
     return "\n".join(out)
 
 
+def committee_html(data):
+    out = []
+    for m in data["members"]:
+        aff = ", ".join(x for x in [m.get("affiliation", ""), m.get("country", "")] if x)
+        role = f'<p class="cm-role">{e(m["position"])}</p>' if m.get("position") else '<p class="cm-role"></p>'
+        out.append(f'<li class="cm-member">{speaker_portrait(m)}<h3 class="cm-name">{e(m["name"])}</h3>'
+                   f'{role}<p class="cm-aff">{e(aff)}</p></li>')
+    return '<ul class="committee-grid">' + "".join(out) + "</ul>"
+
+
+def venues_html(data):
+    from urllib.parse import quote
+    out = []
+    for v in data["venues"]:
+        rooms = ""
+        if v.get("rooms"):
+            rooms = '<ul class="vn-rooms">' + "".join(f"<li>{e(r)}</li>" for r in v["rooms"]) + "</ul>"
+        note = f'<p class="vn-note">{e(v["note"])}</p>' if v.get("note") else ""
+        site_note = f'<p class="vn-site-note">{e(v["site_note"])}</p>' if v.get("site_note") else ""
+        src = f'https://maps.google.com/maps?q={quote(v["map_query"])}&z=16&output=embed'
+        out.append(
+            f'<article class="venue" id="venue-{e(v["id"])}">'
+            f'<p class="vn-when"><span class="vn-dates">{e(v["dates"])}</span>{e(v["purpose"])}</p>'
+            f'<h3 class="vn-name">{e(v["name"])}</h3>'
+            f'<p class="vn-site"><strong>{e(v["site"])}</strong><br>{e(v["city"])}</p>'
+            f'{site_note}{rooms}{note}'
+            f'<div class="vn-map"><iframe src="{e(src)}" title="Map: {e(v["name"])}, {e(v["site"])}" '
+            f'loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>'
+            f'<p class="vn-link"><a href="{e(v["map_link"])}" target="_blank" rel="noopener">Open in Google Maps'
+            f'<span class="visually-hidden"> (opens in a new tab)</span></a></p></article>')
+    return '<div class="venue-grid">' + "".join(out) + "</div>"
+
+
 def programme_html(p):
     rooms = {r["id"]: r for r in p["rooms"]}
 
@@ -197,6 +230,8 @@ def programme_html(p):
     out.append('<ol class="pg-days">')
     for day in p["days"]:
         hours = f'<p class="pg-hours">{e(day["hours"])}</p>' if day.get("hours") else ""
+        if day.get("venue"):
+            hours += f'<p class="pg-venue"><a href="#venues">{e(day["venue"])}</a></p>'
         parts = [f'<li class="pg-day"><header class="pg-day-head"><p class="pg-date">'
                  f'<span class="day-wd">{e(day["weekday"])}</span>{e(day["date"])}</p>'
                  f'<p class="pg-label">{e(day["label"])}</p>{hours}</header><div class="pg-day-body">']
@@ -226,7 +261,7 @@ def programme_html(p):
     return "\n".join(out)
 
 
-def jsonld(c):
+def jsonld(c, venues=None):
     data = {
         "@context": "https://schema.org",
         "@type": "Event",
@@ -235,9 +270,13 @@ def jsonld(c):
         "endDate": c["end_date_iso"],
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "eventStatus": "https://schema.org/EventScheduled",
-        "location": {"@type": "Place", "name": "Indian Institute of Technology Madras",
-                     "address": {"@type": "PostalAddress", "addressLocality": "Chennai",
-                                 "addressRegion": "Tamil Nadu", "addressCountry": "IN"}},
+        "location": [
+            {"@type": "Place", "name": f'{v["name"]}, {v["site"]}',
+             "address": {"@type": "PostalAddress", "addressLocality": "Chennai",
+                         "addressRegion": "Tamil Nadu", "addressCountry": "IN"},
+             "geo": {"@type": "GeoCoordinates", "latitude": float(v["map_query"].split(",")[0]),
+                     "longitude": float(v["map_query"].split(",")[1])}}
+            for v in (venues or {}).get("venues", [])],
         "organizer": {"@type": "Organization", "name": c["host_centre"], "url": c["centre_website"]},
         "url": c["site_url"],
         "description": f'{c["dates_display"]}, {c["venue_short"]}. Call for Abstracts; deadline {c["abstract_deadline"]}.',
@@ -250,6 +289,8 @@ def main():
     c = load("config.json")
     sp = load("speakers.json")
     pg = load("programme.json")
+    cm = load("committee.json")
+    vn = load("venues.json")
     tpl = (ROOT / "src" / "index.template.html").read_text(encoding="utf-8")
 
     blocks = {
@@ -262,7 +303,9 @@ def main():
         "scholarship_info": scholarship_info(c),
         "keynote_photo": keynote_photo(c),
         "speakers": speakers_html(sp),
-        "jsonld": jsonld(c),
+        "jsonld": jsonld(c, vn),
+        "committee": committee_html(cm),
+        "venues": venues_html(vn),
         "programme": programme_html(pg),
     }
 

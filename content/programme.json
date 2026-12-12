@@ -1,22 +1,24 @@
 {
-  "_help": "Preliminary programme. Days appear in order. 'common' = activities for all participants; 'rooms' = parallel academic sessions keyed by room id. Each session can later get 'time' (e.g. '9:30–11:00'), 'chair', 'details', and 'talks': [{\"time\": \"\", \"speaker\": \"\", \"title\": \"\"}]. Leave a room's 'sessions' empty and set 'tba' to show an 'announced shortly' message. See README.md.",
+  "_help": "Preliminary programme. Days appear in order. 'common' = activities for all participants; 'rooms' = parallel academic sessions keyed by room id. Each day can have a 'venue' (links to the Venues section). Each room can have a 'note' (e.g. its room number once confirmed). Each session can later get 'time' (e.g. '9:30–11:00'), 'chair', 'details', and 'talks': [{\"time\": \"\", \"speaker\": \"\", \"title\": \"\"}]. Leave a room's 'sessions' empty and set 'tba' to show an 'announced shortly' message. See README.md.",
   "status_note": "Preliminary programme, subject to change. Individual presentations have not yet been assigned to sessions or time slots.",
   "rooms": [
     {
       "id": "A",
-      "name": "Room A",
+      "name": "Track 1",
       "tracks": [
         1
       ],
-      "subtitle": "Track 1 · Meditation, Mental Health, and Contemplative Science"
+      "subtitle": "Meditation, Mental Health, and Contemplative Science",
+      "note": "Room HSB-356 or HSB-337, to be confirmed"
     },
     {
       "id": "B",
-      "name": "Room B",
+      "name": "Track 2",
       "tracks": [
         2
       ],
-      "subtitle": "Track 2 · Philosophy of Language, Indian Knowledge Traditions, and Contemporary Linguistics"
+      "subtitle": "Philosophy of Language, Indian Knowledge Traditions, and Contemporary Linguistics",
+      "note": "Room HSB-356 or HSB-337, to be confirmed"
     }
   ],
   "days": [
@@ -42,7 +44,8 @@
           "details": ""
         }
       ],
-      "rooms": {}
+      "rooms": {},
+      "venue": "D7 Auditorium, IIT Madras Research Park"
     },
     {
       "weekday": "Saturday",
@@ -104,7 +107,8 @@
           "title": "Joint poster reception",
           "details": ""
         }
-      ]
+      ],
+      "venue": "Humanities and Sciences Block (HSB), IIT Madras Main Campus"
     },
     {
       "weekday": "Sunday",
@@ -171,7 +175,8 @@
           "title": "Common closing session",
           "details": ""
         }
-      ]
+      ],
+      "venue": "Humanities and Sciences Block (HSB), IIT Madras Main Campus"
     }
   ],
   "notes": [

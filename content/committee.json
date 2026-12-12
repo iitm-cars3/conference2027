@@ -1,0 +1,55 @@
+{
+  "_help": "Organizing Committee, shown in the order listed (no leadership roles). position = verified designation only; leave empty if unverified. Photo fields work as in speakers.json; leave photo empty to show initials.",
+  "members": [
+    {
+      "name": "Rajesh Kumar",
+      "position": "Professor",
+      "affiliation": "IIT Madras",
+      "country": "India",
+      "photo": "assets/img/committee/rajesh-kumar.jpg",
+      "photo_alt": "Photograph of Rajesh Kumar",
+      "photo_position": "50% 35%",
+      "photo_zoom": 1.15
+    },
+    {
+      "name": "N. Sreekumar",
+      "position": "Professor",
+      "affiliation": "IIT Madras",
+      "country": "India",
+      "photo": "assets/img/committee/n-sreekumar.jpg",
+      "photo_alt": "Photograph of N. Sreekumar",
+      "photo_position": "",
+      "photo_zoom": ""
+    },
+    {
+      "name": "Usha Udaar",
+      "position": "Assistant Professor",
+      "affiliation": "IIT Kanpur",
+      "country": "India",
+      "photo": "assets/img/speakers/usha-udaar.jpg",
+      "photo_alt": "Photograph of Usha Udaar",
+      "photo_position": "47% 28%",
+      "photo_zoom": 1.3
+    },
+    {
+      "name": "Om Prakash",
+      "position": "Associate Professor",
+      "affiliation": "North-Eastern Hill University, Shillong",
+      "country": "India",
+      "photo": "assets/img/committee/om-prakash.jpg",
+      "photo_alt": "Photograph of Om Prakash",
+      "photo_position": "50% 30%",
+      "photo_zoom": ""
+    },
+    {
+      "name": "Manish Saggar",
+      "position": "Associate Professor",
+      "affiliation": "Stanford University",
+      "country": "USA",
+      "photo": "assets/img/speakers/manish-saggar.jpg",
+      "photo_alt": "Photograph of Manish Saggar",
+      "photo_position": "",
+      "photo_zoom": ""
+    }
+  ]
+}

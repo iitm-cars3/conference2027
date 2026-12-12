@@ -56,3 +56,13 @@ Arnav Bhavsar's photo was supplied as a background-removed cutout and placed on 
 | C. Rajendran | `assets/img/speakers/c-rajendran.jpg` | Supplied by organisers (December 10, 2026); source not recorded | Not stated | Permission confirmed by the conference organisers (December 10, 2026) |
 
 No photograph yet: Punnappurath Madhavan, Muhammedali P. P., R. C. Pradhan.
+
+## Organizing Committee (published December 11, 2026)
+
+| Member | File | Source | Credit | Permission basis |
+|---|---|---|---|---|
+| Rajesh Kumar | `assets/img/committee/rajesh-kumar.jpg` | https://hss.iitm.ac.in/rajesh-kumar/ (official IIT Madras HSS profile image, resized) | Not stated | Official institutional headshot of a conference organiser; used at the organisers' request |
+| N. Sreekumar | `assets/img/committee/n-sreekumar.jpg` | https://hss.iitm.ac.in/sreekumar-n/ (official IIT Madras HSS profile image) | Not stated | Official institutional headshot of a conference organiser; used at the organisers' request |
+| Om Prakash | `assets/img/committee/om-prakash.jpg` | https://nehu.ac.in/faculty/display/447/Om%20Prakash (official NEHU profile image, border cropped) | Not stated | Official institutional headshot of a conference organiser; used at the organisers' request |
+
+Usha Udaar and Manish Saggar reuse their speaker photographs listed above.

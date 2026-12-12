@@ -129,6 +129,12 @@ To publish the Track 2 schedule, add sessions to the `"B"` room for each day and
 ### Update the "Last updated" date
 Change `last_updated` in `config.json` whenever you publish a significant change.
 
+### Organizing Committee and venues
+
+- `content/committee.json`: committee members, shown in the order listed with equal prominence (no leadership roles). Fields as for speakers: `name`, `position` (verified designation only), `affiliation`, `country`, `photo`, `photo_alt`, `photo_position`, `photo_zoom`. Committee photos live in `assets/img/committee/`.
+- `content/venues.json`: one entry per venue (`dates`, `purpose`, `name`, `site`, `city`, optional `site_note`, `rooms`, `note`). `map_query` holds the verified coordinates used for the embedded map; `map_link` is the "Open in Google Maps" link.
+- When the HSB room for each track is confirmed, set each room's `note` in `content/programme.json` (e.g. `"HSB-356 · Mahatma Hall"`) and update the `note` in `venues.json`.
+
 ## Deployment
 
 GitHub Pages is configured with **Source: GitHub Actions** (repository → Settings → Pages). Every push to `main` runs `build.py` and publishes `_site/`. You can also re-run it manually from the Actions tab ("Run workflow").

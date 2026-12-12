@@ -44,6 +44,8 @@
         <li><a href="#tracks">Tracks</a></li>
         <li><a href="#call">Call for Abstracts</a></li>
         <li><a href="#programme">Programme</a></li>
+        <li><a href="#committee">Committee</a></li>
+        <li><a href="#venues">Venues</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -280,9 +282,30 @@
     <header class="section-head">
       <p class="kicker">Preliminary Programme</p>
       <h2 id="programme-title">Three days at IIT Madras</h2>
-      <p class="section-intro">The conference opens with a common day for all participants. On February 20 and 21, the two tracks run in parallel: <strong>Room A</strong> hosts Track 1 and <strong>Room B</strong> hosts Track 2. Common inaugural, keynote, poster and closing activities bring participants from both tracks together.</p>
+      <p class="section-intro">The conference opens with a common day for all participants. On February 19, the inaugural programme and opening keynote take place at the <a href="#venue-research-park">D7 Auditorium, IIT Madras Research Park</a>. On February 20 and 21, the two tracks run in parallel in the <a href="#venue-hsb">Humanities and Sciences Block (HSB)</a> on the main campus, in rooms HSB-356 and HSB-337; room assignments for each track will be announced. Common poster and closing activities bring participants from both tracks together.</p>
     </header>
     {{>programme}}
+  </div>
+</section>
+
+<section id="committee" class="section committee" aria-labelledby="committee-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="kicker">Organization</p>
+      <h2 id="committee-title">Organizing Committee</h2>
+    </header>
+    {{>committee}}
+  </div>
+</section>
+
+<section id="venues" class="section venues" aria-labelledby="venues-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="kicker">Conference Venues</p>
+      <h2 id="venues-title">Two venues at IIT Madras</h2>
+      <p class="section-intro">The opening day takes place at the <strong>IIT Madras Research Park</strong>, a separate site from the <strong>main IIT Madras campus</strong>, where the academic sessions are held on February 20 and 21. Please check the venue for each day and allow time to travel between the two sites.</p>
+    </header>
+    {{>venues}}
   </div>
 </section>
 
@@ -294,8 +317,8 @@
       <p class="section-intro">For questions about abstract submissions or conference participation, please write to the conference organisers.</p>
     </header>
     <dl class="contact-list">
-      <div><dt>Email</dt><dd><a href="mailto:{{contact_email}}?subject=IIT%20Madras%20Conference%202027">{{contact_email}}</a></dd></div>
-      <div><dt>Venue</dt><dd>{{venue_full}}</dd></div>
+      <div class="contact-email"><dt>Email</dt><dd><a href="mailto:{{contact_email}}?subject=IIT%20Madras%20Conference%202027">{{contact_email}}</a></dd></div>
+      <div><dt>Venues</dt><dd>February 19: D7 Auditorium, IIT Madras Research Park<br>February 20–21: Humanities and Sciences Block (HSB), IIT Madras Main Campus<br><a href="#venues">Maps and directions</a></dd></div>
       <div><dt>Host</dt><dd>{{host_centre}}<br>{{host_department}}</dd></div>
       <div><dt>Centre website</dt><dd><a href="{{centre_website}}" rel="noopener">hss.iitm.ac.in/centre-advanced-research-spirituality-science-society</a></dd></div>
       <div><dt>Abstracts</dt><dd><a href="{{submission_url}}" target="_blank" rel="noopener">Online submission form<span class="visually-hidden"> (opens in a new tab)</span></a> · deadline {{abstract_deadline}}</dd></div>

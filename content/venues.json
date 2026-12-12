@@ -1,0 +1,34 @@
+{
+  "_help": "Conference venues, in date order. map_query = coordinates used for the embedded map (verified on Google Maps); map_link = 'Open in Google Maps' URL. rooms: optional list. note: optional sentence.",
+  "venues": [
+    {
+      "id": "research-park",
+      "dates": "February 19, 2027",
+      "purpose": "Inaugural Programme and Opening Keynote",
+      "name": "D7 Auditorium",
+      "site": "IIT Madras Research Park",
+      "city": "Chennai, India",
+      "site_note": "The Research Park is a separate site in Taramani, outside the main IIT Madras campus.",
+      "rooms": [],
+      "note": "",
+      "map_query": "12.99022,80.2421513",
+      "map_link": "https://www.google.com/maps/search/?api=1&query=IITM%20Research%20Park%20Auditorium&query_place_id=ChIJHcCh8J9nUjoRsLHD3ES7NoM"
+    },
+    {
+      "id": "hsb",
+      "dates": "February 20–21, 2027",
+      "purpose": "Academic Sessions",
+      "name": "Humanities and Sciences Block (HSB)",
+      "site": "IIT Madras Main Campus",
+      "city": "Chennai, India",
+      "site_note": "",
+      "rooms": [
+        "HSB-356 — Mahatma Hall, second floor",
+        "HSB-337 — Second floor"
+      ],
+      "note": "These two rooms will host the parallel academic tracks. Room assignments for each track will be announced.",
+      "map_query": "12.9903705,80.2318035",
+      "map_link": "https://www.google.com/maps/search/?api=1&query=Humanities%20and%20Sciences%20Block%2C%20IIT%20Madras%2C%20Chennai"
+    }
+  ]
+}

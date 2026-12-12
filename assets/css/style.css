@@ -49,7 +49,7 @@ p { margin: 0 0 1em; }
   backdrop-filter: saturate(140%) blur(6px);
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-width: 0; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-width: 0; flex-shrink: 0; }
 .brand-mark { width: 34px; height: 34px; flex: none; fill: none; stroke: var(--maroon); stroke-width: 1.4; }
 .brand-mark .dot { fill: var(--gold); stroke: none; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
@@ -74,7 +74,7 @@ p { margin: 0 0 1em; }
 @media (max-width: 1280px) {
   .brand-line2 { display: none; }
 }
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   .brand { margin-right: auto; }
   .header-cta { order: 2; }
   .nav-toggle { order: 3; }
@@ -100,7 +100,7 @@ p { margin: 0 0 1em; }
   .site-nav a { padding: 12px 4px; font-size: 1rem; border-bottom: 1px solid var(--ivory-deep); }
 }
 /* Without JavaScript the menu is always shown, in normal flow */
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   html:not(.js) .nav-toggle { display: none; }
   html:not(.js) .header-inner { flex-wrap: wrap; padding-bottom: 8px; }
   html:not(.js) .site-nav { order: 4; position: static; box-shadow: none; border: 0; background: none; width: 100%; }
@@ -350,6 +350,33 @@ ol.subthemes li::marker { font-family: var(--serif); font-weight: 600; color: va
 .contact-list dt { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); padding-top: 3px; }
 .contact-list dd { margin: 0; overflow-wrap: anywhere; }
 
+/* ---------- Organizing Committee ---------- */
+.committee-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 clamp(16px, 2.5vw, 32px); }
+.cm-member { min-width: 0; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; padding-bottom: 24px; }
+@supports not (grid-template-rows: subgrid) { .cm-member { display: block; } }
+.cm-member .sp-portrait { --size: 132px; }
+.cm-member .sp-portrait.placeholder span { font-size: 1.9rem; }
+.cm-name { font-size: 1.15rem; font-weight: 600; margin: 0 0 4px; }
+.cm-role { font-size: .88rem; line-height: 1.45; font-weight: 600; color: var(--ink); margin: 0 0 2px; }
+.cm-aff { font-size: .88rem; line-height: 1.45; color: var(--ink-soft); margin: 0; }
+
+/* ---------- Venues ---------- */
+.venue-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+.venue { min-width: 0; display: flex; flex-direction: column; border-top: 2px solid var(--maroon); padding-top: 18px; }
+.vn-when { margin: 0 0 6px; font-size: .9rem; font-weight: 600; color: var(--ink-soft); }
+.vn-dates { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 2px; }
+.vn-name { font-size: 1.45rem; margin: 0 0 6px; }
+.vn-site { margin: 0 0 10px; line-height: 1.45; }
+.vn-site-note, .vn-note { font-size: .92rem; color: var(--ink-soft); margin: 0 0 10px; }
+.vn-rooms { margin: 0 0 8px; padding-left: 1.2em; font-size: .95rem; }
+.vn-map { margin-top: auto; position: relative; aspect-ratio: 4 / 3; border: 1px solid var(--rule); background: var(--ivory-deep); }
+.vn-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vn-link { margin: 10px 0 0; font-weight: 600; }
+.pg-venue { font-size: .92rem; margin: 4px 0 0; }
+
+/* Prominent conference email */
+.contact-list .contact-email dd { font-size: 1.15rem; font-weight: 600; }
+
 /* ---------- Footer ---------- */
 .site-footer { background: var(--ink); color: #d8cfc6; padding: 48px 0; font-size: .92rem; }
 .site-footer a { color: #f0dcae; }
@@ -374,6 +401,7 @@ ol.subthemes li::marker { font-family: var(--serif); font-weight: 600; color: va
   .narrow-grid .section-head { position: static; }
   .dates-panel { position: static; }
   .pg-day { grid-template-columns: 1fr; gap: 16px; }
+  .committee-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
   body { font-size: 1rem; }
@@ -390,6 +418,9 @@ ol.subthemes li::marker { font-family: var(--serif); font-weight: 600; color: va
   .pg-common ul { columns: 1; }
   .pg-room, .pg-common { padding: 16px; }
   .contact-list div { grid-template-columns: 1fr; gap: 2px; }
+  .committee-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  .cm-member .sp-portrait { --size: 108px; }
+  .venue-grid { grid-template-columns: 1fr; }
   .hero-cfa { padding: 22px 20px 18px; }
   .hero { padding-top: 28px; }
   .eyebrow { margin-bottom: 12px; }
