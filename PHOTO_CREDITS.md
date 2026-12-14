@@ -37,6 +37,8 @@ When a speaker approves a photo or sends a replacement, update the Permission ba
 
 Arnav Bhavsar's photo was supplied as a background-removed cutout and placed on a plain warm-ivory background.
 
+Akash Tomar: `assets/img/speakers/akash-tomar.jpg`, photograph supplied by the speaker (December 13, 2026); cropped, location metadata removed.
+
 ## Track 2 (published December 10, 2026)
 
 | Speaker | File | Source | Credit | Permission basis |
