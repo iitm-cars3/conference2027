@@ -30,6 +30,8 @@ Do not use AI-generated portraits or photographs of anyone other than the named 
 | Usha Udaar | `assets/img/speakers/usha-udaar.jpg` | https://www.iitk.ac.in/usha-udaar | Not stated | Permission obtained by the conference organisers |
 | Mark Young | `assets/img/speakers/mark-young.jpg` | Supplied by the conference organisers (Dec 8, 2026) | Not stated | Permission obtained by the conference organisers |
 
+T. Vijaya Kumar, M. Jayasimhadri: no photograph yet (placeholders shown); the DTU website blocks automated access.
+
 Divyashikha Sethia: `assets/img/speakers/divyashikha-sethia.jpg`, supplied by the conference organisers (December 18, 2026); permission confirmed by the conference organisers (December 18, 2026).
 
 All images were cropped to a square (keynote: 4:5) and recompressed as JPEG; none were upscaled.

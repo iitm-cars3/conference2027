@@ -546,6 +546,34 @@
       "photo_alt": "Photograph of Rakesh Mohan Bhatt",
       "photo_position": "",
       "photo_zoom": ""
+    },
+    {
+      "name": "T. Vijaya Kumar",
+      "sort_name": "Kumar, T. Vijaya",
+      "academic_title": "",
+      "position": "Professor; Director, Centre of Excellence for the Science of Happiness",
+      "affiliation": "Delhi Technological University, Delhi",
+      "country": "India",
+      "track": 1,
+      "talk_title": "Enhancing Emotional Intelligence through Yogic Practices",
+      "photo": "",
+      "photo_alt": "",
+      "photo_position": "",
+      "photo_zoom": ""
+    },
+    {
+      "name": "M. Jayasimhadri",
+      "sort_name": "Jayasimhadri",
+      "academic_title": "",
+      "position": "Professor, Department of Applied Physics",
+      "affiliation": "Delhi Technological University, Delhi",
+      "country": "India",
+      "track": 1,
+      "talk_title": "",
+      "photo": "",
+      "photo_alt": "",
+      "photo_position": "",
+      "photo_zoom": ""
     }
   ]
 }
