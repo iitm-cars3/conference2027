@@ -30,7 +30,7 @@ Do not use AI-generated portraits or photographs of anyone other than the named 
 | Usha Udaar | `assets/img/speakers/usha-udaar.jpg` | https://www.iitk.ac.in/usha-udaar | Not stated | Permission obtained by the conference organisers |
 | Mark Young | `assets/img/speakers/mark-young.jpg` | Supplied by the conference organisers (Dec 8, 2026) | Not stated | Permission obtained by the conference organisers |
 
-Akash Tomar: no photograph yet (placeholder shown).
+Divyashikha Sethia: no photograph yet (placeholder shown); the DTU profile page named by the organisers blocks automated access.
 
 All images were cropped to a square (keynote: 4:5) and recompressed as JPEG; none were upscaled.
 When a speaker approves a photo or sends a replacement, update the Permission basis column.
@@ -56,6 +56,10 @@ Akash Tomar: `assets/img/speakers/akash-tomar.jpg`, photograph supplied by the s
 | S. Panneerselvam | `assets/img/speakers/s-panneerselvam.jpg` | Supplied by organisers (December 10, 2026); source not recorded | Not stated | Permission confirmed by the conference organisers (December 10, 2026) |
 | K. S. Radhakrishnan | `assets/img/speakers/ks-radhakrishnan.jpg` | Supplied by organisers (December 10, 2026); source not recorded | Not stated | Permission confirmed by the conference organisers (December 10, 2026) |
 | C. Rajendran | `assets/img/speakers/c-rajendran.jpg` | Supplied by organisers (December 10, 2026); source not recorded | Not stated | Permission confirmed by the conference organisers (December 10, 2026) |
+| S. Sridharan | `assets/img/speakers/s-sridharan.jpg` | https://www.yogaiya.in/profile/shri-s-sridharan/ (cropped) | Not stated | Source supplied by the conference organisers (December 18, 2026); permission to be confirmed |
+| M. Jayaraman | `assets/img/speakers/m-jayaraman.jpg` | https://vyasahouston.org/team/dr-jayaraman-mahadevan-phd/ (cropped) | Not stated | Source supplied by the conference organisers (December 18, 2026); permission to be confirmed |
+| Jampa Yonten | `assets/img/speakers/jampa-yonten.jpg` | https://www.monkfishpublishing.com/jampa-yonten/ (cropped) | Not stated | Source supplied by the conference organisers (December 18, 2026); permission to be confirmed |
+| Rakesh Mohan Bhatt | `assets/img/speakers/rakesh-bhatt.jpg` | https://linguistics.illinois.edu/directory/profile/rbhatt (cropped) | Not stated | Source supplied by the conference organisers (December 18, 2026); permission to be confirmed |
 
 No photograph yet: Punnappurath Madhavan, Muhammedali P. P., R. C. Pradhan.
 

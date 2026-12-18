@@ -476,6 +476,76 @@
       "photo_alt": "Photograph of Ajay Verma",
       "photo_position": "50% 22%",
       "photo_zoom": 1.4
+    },
+    {
+      "name": "Divyashikha Sethia",
+      "sort_name": "Sethia",
+      "academic_title": "",
+      "position": "Associate Professor, Department of Software Engineering",
+      "affiliation": "Delhi Technological University, Delhi",
+      "country": "India",
+      "track": 1,
+      "talk_title": "",
+      "photo": "",
+      "photo_alt": "",
+      "photo_position": "",
+      "photo_zoom": ""
+    },
+    {
+      "name": "S. Sridharan",
+      "sort_name": "Sridharan",
+      "academic_title": "",
+      "position": "Senior Yoga Therapist and Mentor",
+      "affiliation": "Krishnamacharya Yoga Mandiram, Chennai",
+      "country": "India",
+      "track": 2,
+      "talk_title": "",
+      "photo": "assets/img/speakers/s-sridharan.jpg",
+      "photo_alt": "Photograph of S. Sridharan",
+      "photo_position": "",
+      "photo_zoom": ""
+    },
+    {
+      "name": "M. Jayaraman",
+      "sort_name": "Jayaraman",
+      "academic_title": "",
+      "position": "Professor and Dean, Division of Yoga and Spirituality",
+      "affiliation": "S-VYASA Deemed University, Bengaluru",
+      "country": "India",
+      "track": 2,
+      "talk_title": "",
+      "photo": "assets/img/speakers/m-jayaraman.jpg",
+      "photo_alt": "Photograph of M. Jayaraman",
+      "photo_position": "",
+      "photo_zoom": ""
+    },
+    {
+      "name": "Jampa Yonten",
+      "sort_name": "Yonten",
+      "academic_title": "",
+      "position": "Founder and Director",
+      "affiliation": "Tibetan Healing and Wellness Center, Bengaluru",
+      "country": "India",
+      "track": 2,
+      "talk_title": "",
+      "photo": "assets/img/speakers/jampa-yonten.jpg",
+      "photo_alt": "Photograph of Jampa Yonten",
+      "photo_position": "",
+      "photo_zoom": ""
+    },
+    {
+      "name": "Rakesh Mohan Bhatt",
+      "sort_name": "Bhatt",
+      "academic_title": "",
+      "position": "Professor of Linguistics",
+      "affiliation": "University of Illinois Urbana-Champaign",
+      "country": "USA",
+      "track": 2,
+      "talk_title": "",
+      "photo": "assets/img/speakers/rakesh-bhatt.jpg",
+      "photo_alt": "Photograph of Rakesh Mohan Bhatt",
+      "photo_position": "",
+      "photo_zoom": ""
     }
   ]
 }
