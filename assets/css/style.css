@@ -144,7 +144,8 @@ p { margin: 0 0 1em; }
 .cfa-facts dd { margin: 0; font-family: var(--serif); font-size: 1.35rem; line-height: 1.25; }
 .cfa-small { font-size: .88rem; color: var(--ink-soft); margin: 10px 0 16px; }
 .cfa-link { margin: 12px 0 0; font-size: .92rem; }
-.deadline-note { font-family: var(--sans); font-size: .85rem; color: var(--ink-soft); }
+.deadline-note { display: block; width: fit-content; margin: 6px 0 2px; padding: 3px 10px; font-family: var(--sans); font-size: .82rem; font-weight: 700; line-height: 1.45; background: #f3e4c4; color: var(--maroon-deep); border-left: 3px solid var(--gold); }
+.hero-mobile-deadline .deadline-note { margin: 0 0 8px; }
 
 .hero-mobile-cta { display: none; }
 

@@ -48,7 +48,7 @@ def header_cta(c):
 
 def deadline_note(c):
     n = c.get("deadline_note", "").strip()
-    return f' <span class="deadline-note">({e(n)})</span>' if n else ""
+    return f' <span class="deadline-note">{e(n)}</span>' if n else ""
 
 
 def announcements(c):
@@ -407,6 +407,9 @@ def main():
     for asset in ("assets/css/style.css", "assets/js/main.js"):
         h = hashlib.sha1((ROOT / asset).read_bytes()).hexdigest()[:8]
         page = page.replace(f'"{asset}"', f'"{asset}?v={h}"')
+    og = "assets/img/og-image.png"  # social preview; its URL is absolute
+    h = hashlib.sha1((ROOT / og).read_bytes()).hexdigest()[:8]
+    page = page.replace(f'{og}"', f'{og}?v={h}"')
 
     if OUT.exists():
         shutil.rmtree(OUT)

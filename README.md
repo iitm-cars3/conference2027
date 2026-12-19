@@ -50,9 +50,9 @@ In `content/config.json`:
 ```json
 "abstract_deadline": "January 5, 2027",
 "abstract_deadline_iso": "2027-01-05",
-"deadline_note": "extended",
+"deadline_note": "Abstract deadline extended",
 ```
-`deadline_note` is optional; it appears in brackets after the date. Change `notification_latest` too if the decision date moves.
+`deadline_note` is optional; it appears as a small highlighted label beside the deadline. Set it to `""` to remove it. The deadline is also drawn into the social preview image, `assets/img/og-image.png`, which must be updated separately. Change `notification_latest` too if the decision date moves.
 
 ### Close submissions
 Set `"submission_open": false`. The buttons are replaced by `submission_closed_message`.
