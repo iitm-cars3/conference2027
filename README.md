@@ -74,7 +74,7 @@ Each speaker in `content/speakers.json` looks like this:
 }
 ```
 - **track**: `1` or `2`. Speakers are grouped by track and sorted alphabetically by `sort_name` (surname). Tracks with no speakers show "Invited speakers for this track will be announced soon."
-- **talk_title**: leave as `""` to show "Title to be announced" (muted italic). A single note above the speaker grids says the roster and titles are preliminary.
+- **talk_title**: leave as `""` to show "Title to be announced" (muted italic). For someone not giving a talk, add `"programme_role": "Panel Moderator"` to show that instead, with `"programme_link": "#programme-panel"` (or `"#programme-session-3"`) to link it to the programme. A single note above the speaker grids says the roster and titles are preliminary.
 - Optional fields (`academic_title`, `position`, `photo`) can be left as `""`.
 - Photos display as circles (cropped by CSS; the files themselves stay square). To adjust framing, set `"photo_zoom"` (e.g. `1.2` enlarges the face) and `"photo_position"` (e.g. `"50% 30%"`: the point that stays fixed while zooming, usually the face). Leave both empty for the default.
 - To remove a speaker, delete their `{ ... }` block and the comma before or after it.
@@ -107,24 +107,21 @@ Put the file in `downloads/` (e.g. `downloads/call-for-abstracts.pdf`) and set `
 Fill in the matching text under `practical_info` in `config.json`. Empty values show "Details will be announced." in the Contact section; `scholarships` text appears under *Need-based scholarships*. For anything longer than a paragraph, edit `src/index.template.html` directly.
 
 ### Update the programme
-Everything in the Programme section comes from `content/programme.json`:
-- `status_note`: the "preliminary, subject to change" banner. Edit or empty it once the programme is final.
-- `rooms`: the parallel rooms (currently Room A = Track 1; Room B = Track 2).
-- `days`: one entry per day, each with `common` (activities for all participants) and `rooms` (parallel sessions, keyed by room id `"A"` / `"B"`). A day with no `rooms` (e.g. February 19) is shown as a common programme.
+Everything in the Programme section comes from `content/programme.json`, with one line per time slot:
+- `status_note`: the "tentative and subject to change" banner. Edit or empty it once the programme is final.
+- `tracks`: title, venue and presentation formats of each track.
+- `days`: each day has `blocks`, shown in order. A block is either `"type": "common"` (both tracks) or `"type": "track"` with a `track` number, and holds `items`.
+- A common block needs an `id` (used in its link) and may have a `venue_note` such as "tentative". Any slot except talks and sessions may have `details`.
+- Item types: `session` (with `number`, `title`, `chair` and its own `items`), `talk` (invited speaker), `contributed`, `note`, `break`, `meditation` (with `facilitator`), `panel` (`moderator`, `panellists`), `poster`, `keynote`, `event`.
+- Times use the form `09:00–09:20` (24-hour, en dash).
 
-Each session looks like this; every field except `title` may be left empty:
-```json
-{
-  "time": "9:30–11:00",
-  "title": "Neuroscience of Meditation and Perception",
-  "chair": "Jane Doe",
-  "details": "",
-  "talks": [
-    { "time": "9:30", "speaker": "Jane Doe (University of Somewhere)", "title": "Title of the Talk" }
-  ]
-}
-```
-To publish the Track 2 schedule, add sessions to the `"B"` room for each day and set its `tba` to `""`. Common activities take `time`, `title` and `details`. Sessions appear in the order listed.
+Talk titles are read from `talk_title` in `speakers.json`, so a new title only needs to be entered there. Speaker, chair and panellist names must match `speakers.json` exactly to link to their profiles.
+
+To add the Track 2 programme, fill in `items` in its two blocks and delete `tba`.
+
+The build stops if slots overlap, a session has no chair, or a talk names an unknown speaker. Common sessions are checked against each track. It warns about gaps and about people without a profile.
+
+Links to share: `#programme`, `#programme-feb-19`, `#programme-feb-20`, `#programme-feb-21`, and `#programme-feb-20-track-1` (likewise for other days and tracks).
 
 ### Update the "Last updated" date
 Change `last_updated` in `config.json` whenever you publish a significant change.
@@ -133,7 +130,7 @@ Change `last_updated` in `config.json` whenever you publish a significant change
 
 - `content/committee.json`: committee members, shown in the order listed with equal prominence (no leadership roles). Fields as for speakers: `name`, `position` (verified designation only), `affiliation`, `country`, `photo`, `photo_alt`, `photo_position`, `photo_zoom`. Committee photos live in `assets/img/committee/`.
 - `content/venues.json`: one entry per venue (`dates`, `purpose`, `name`, `site`, `city`, optional `site_note`, `rooms`, `note`). `map_query` holds the verified coordinates used for the embedded map; `map_link` is the "Open in Google Maps" link.
-- Room per track: each room's `note` in `content/programme.json`, the `rooms` list in `venues.json`, and the `track-venue` lines in the Tracks section of `src/index.template.html`. Change all three together.
+- Room per track: each track's `venue` in `content/programme.json`, the `rooms` list in `venues.json`, and the `track-venue` lines in the Tracks section of `src/index.template.html`. Change all three together.
 
 ## Deployment
 

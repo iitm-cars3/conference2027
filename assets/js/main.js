@@ -25,10 +25,11 @@
     });
   }
 
-  // Highlight the nav link for the section in view
-  if ("IntersectionObserver" in window && nav) {
+  // Highlight the link for the section in view (site menu and programme days)
+  var highlight = function (list) {
+    if (!list || !("IntersectionObserver" in window)) return;
     var links = {};
-    nav.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    list.querySelectorAll('a[href^="#"]').forEach(function (a) {
       links[a.getAttribute("href").slice(1)] = a;
     });
     var observer = new IntersectionObserver(function (entries) {
@@ -43,5 +44,25 @@
       var el = document.getElementById(id);
       if (el) observer.observe(el);
     });
+  };
+  highlight(nav);
+  highlight(document.querySelector(".pg-nav"));
+
+  // Keep the programme's day switcher directly below the site header
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var setHeight = function () { root.style.setProperty("--header-h", header.offsetHeight + "px"); };
+    setHeight();
+    window.addEventListener("resize", setHeight);
+  }
+
+  // Print only the programme
+  var print = document.querySelector(".pg-print");
+  if (print) {
+    print.addEventListener("click", function () {
+      root.classList.add("print-programme");
+      window.print();
+    });
+    window.addEventListener("afterprint", function () { root.classList.remove("print-programme"); });
   }
 })();

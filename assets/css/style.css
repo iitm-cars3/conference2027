@@ -248,6 +248,7 @@ i[lang] { font-style: italic; }
 .sp-aff { font-size: .9rem; line-height: 1.45; color: var(--ink-soft); margin: 0 0 8px; }
 .talk { margin: 0; font-family: var(--serif); font-size: 1.05rem; line-height: 1.35; font-style: italic; color: var(--ink); padding-top: 8px; border-top: 1px solid var(--rule); }
 .talk.tba { color: var(--ink-soft); font-style: italic; }
+.talk.programme-role { font-family: var(--sans); font-size: .9rem; font-style: normal; font-weight: 600; color: var(--gold-text); }
 .tba-track { color: var(--ink-soft); font-style: italic; margin: 0; }
 .more-soon { margin-top: 44px; font-family: var(--serif); font-size: 1.2rem; color: var(--maroon); }
 
@@ -311,36 +312,64 @@ ol.subthemes li::marker { font-family: var(--serif); font-weight: 600; color: va
 
 /* ---------- Programme ---------- */
 .day-wd { display: block; font-family: var(--sans); font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 4px; }
-.pg-status { display: inline-block; margin: 0 0 32px; padding: 10px 16px; border-left: 3px solid var(--gold); background: var(--paper); font-size: .95rem; color: var(--ink); }
-.pg-days { list-style: none; margin: 0; padding: 0; }
-.pg-day { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); padding: 32px 0; border-top: 1px solid var(--rule); }
-.pg-day:first-child { border-top: 2px solid var(--maroon); }
-.pg-date { font-family: var(--serif); font-size: 1.9rem; line-height: 1.1; color: var(--maroon); margin: 0 0 8px; }
-.pg-label { font-weight: 700; margin: 0 0 4px; }
-.pg-hours { font-size: .92rem; color: var(--ink-soft); margin: 0; }
-.pg-day-body { display: grid; gap: 20px; }
-.pg-rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.pg-room { background: var(--paper); border-top: 3px solid var(--maroon); padding: 20px 22px; }
-.pg-room-name { font-size: 1.4rem; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }
-.pg-room-name span { font-family: var(--sans); font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); white-space: nowrap; }
-.pg-room-sub { font-size: .9rem; color: var(--ink-soft); line-height: 1.45; margin: 0 0 12px; }
-.pg-room-note { font-size: .88rem; font-style: italic; color: var(--ink-soft); margin: -4px 0 12px; }
-.pg-sessions { margin: 0; padding: 0; list-style: none; counter-reset: s; }
-.pg-session { padding: 10px 0 10px 30px; border-top: 1px solid var(--ivory-deep); position: relative; counter-increment: s; }
-.pg-session::before { content: counter(s); position: absolute; left: 0; top: 9px; font-family: var(--serif); font-weight: 600; color: var(--gold-text); }
+.pg-print-title { display: none; }
+.pg-status { margin: 0 0 24px; padding: 10px 16px; border-left: 3px solid var(--gold); background: var(--paper); font-size: .95rem; }
+/* Day switcher: stays below the site header while the programme is on screen */
+.pg-nav { position: sticky; top: var(--header-h, 66px); z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--ivory); border-bottom: 1px solid var(--rule); }
+.pg-nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
+.pg-nav a { display: block; padding: 12px 18px; font-weight: 600; text-decoration: none; color: var(--ink-soft); border-bottom: 3px solid transparent; white-space: nowrap; }
+.pg-nav li:first-child a { padding-left: 4px; }
+.pg-nav a:hover, .pg-nav a[aria-current="true"] { color: var(--maroon); border-bottom-color: var(--maroon); }
+.pg-print { display: none; font: 600 .9rem var(--sans); color: var(--maroon); background: none; border: 1px solid var(--maroon); padding: 6px 14px; cursor: pointer; }
+.js .pg-print { display: block; }
+.pg-print:hover { background: var(--maroon); color: #fff; }
+.pg-day { padding-top: 40px; }
+.pg-day, .pg-block, .pg-session, .pg-panel { scroll-margin-top: 52px; }
+.pg-day-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; margin-bottom: 20px; }
+.pg-day-head h3 { font-size: 2rem; color: var(--maroon); }
+.pg-jump { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: .92rem; font-weight: 600; }
+.pg-block { background: var(--paper); border: 1px solid var(--rule); border-top: 4px solid var(--maroon); margin-bottom: 24px; }
+.pg-track-2 { border-top-color: var(--gold); }
+.pg-common { border: 2px solid var(--gold); }
+.pg-block-head { padding: 20px 24px 16px; }
+.pg-block-head h4 { font-size: 1.5rem; margin-bottom: 6px; }
+.pg-badge { display: inline-block; margin: 0 0 10px; padding: 3px 10px; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; line-height: 1.5; background: var(--maroon); color: #fff; }
+.pg-track-2 .pg-badge { background: var(--gold-text); }
+.pg-common .pg-badge { background: none; color: var(--gold-text); box-shadow: inset 0 0 0 1px var(--gold); }
+.pg-venue { font-size: .95rem; margin: 0; }
+.pg-formats { margin: 10px 0 0; padding-left: 1.2em; font-size: .9rem; line-height: 1.5; color: var(--ink-soft); }
+.pg-list { list-style: none; margin: 0; padding: 0; }
+.pg-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 4px 16px; padding: 11px 24px; border-top: 1px solid var(--rule); line-height: 1.45; }
+.pg-time { font-size: .92rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink-soft); }
+.pg-what { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 2px 20px; }
 .pg-title { font-weight: 600; }
-.pg-time { display: inline-block; min-width: 0; margin-right: 8px; font-size: .85rem; font-weight: 700; color: var(--maroon); }
-.pg-chair, .pg-details { font-size: .88rem; color: var(--ink-soft); margin: 2px 0 0; }
-.pg-talks { margin: 6px 0 0; padding-left: 1.1em; font-size: .92rem; }
-.pg-tba { margin: 0; padding: 12px 0 0; border-top: 1px solid var(--ivory-deep); font-style: italic; color: var(--ink-soft); }
-.pg-common { border: 1px solid var(--gold); padding: 18px 22px; }
-.pg-common h4 { font-family: var(--sans); font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 10px; }
-.pg-common ul { margin: 0; padding-left: 1.2em; columns: 2; column-gap: 32px; }
-.pg-common li { break-inside: avoid; margin-bottom: 4px; }
-.pg-common .pg-title { font-weight: 400; }
-.pg-day:first-child .pg-common ul { columns: 1; }
-.pg-day:first-child .pg-common { border-width: 1px 1px 1px 3px; border-color: var(--gold); }
-.pg-notes { margin: 28px 0 0; padding: 24px 0 0 1.2em; border-top: 1px solid var(--rule); color: var(--ink-soft); font-size: .95rem; }
+.pg-details { display: block; grid-column: 1 / -1; font-size: .92rem; color: var(--ink-soft); max-width: 75ch; }
+.pg-venue-note { color: var(--ink-soft); }
+.pg-person { font-weight: 600; }
+.pg-talk .pg-time { color: var(--maroon); }
+.pg-talk-title { font-family: var(--serif); font-size: 1.12rem; line-height: 1.35; font-style: italic; }
+.pg-talk-title.tba { color: var(--ink-soft); font-size: 1.02rem; }
+.pg-contributed .pg-what, .pg-note .pg-what, .pg-break .pg-what, .pg-event .pg-what, .pg-poster .pg-what { display: block; }
+.pg-contributed .pg-title { font-weight: 400; }
+.pg-note { padding-top: 6px; padding-bottom: 6px; font-size: .9rem; color: var(--ink-soft); }
+.pg-note .pg-title, .pg-note .pg-time { font-weight: 400; font-size: .9rem; }
+.pg-break { background: var(--ivory-deep); }
+.pg-meditation { border-left: 4px solid var(--gold); padding-left: 20px; background: #fbf5e6; }
+.pg-poster { border-left: 4px solid var(--rule); padding-left: 20px; }
+.pg-keynote .pg-title { color: var(--maroon); }
+.pg-session, .pg-panel { border-top: 2px solid var(--maroon); }
+.pg-session-head, .pg-panel { padding: 18px 24px 14px; }
+.pg-session-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; margin: 0 0 4px; }
+.pg-session-num, .pg-tag, .pg-panel dt { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-text); }
+.pg-block h5 { font-family: var(--serif); font-weight: 600; font-size: 1.35rem; line-height: 1.2; color: var(--maroon); margin: 0 0 6px; }
+.pg-chair { margin: 0; line-height: 1.45; }
+.pg-tag { margin-right: 6px; }
+.pg-panel { border: 2px solid var(--maroon); margin: 16px 24px; background: var(--ivory); }
+.pg-panel dl { margin: 8px 0 0; }
+.pg-panel dl div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 2px 16px; align-items: baseline; margin-bottom: 4px; }
+.pg-panel dd { margin: 0; }
+.pg-panel ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 22px; }
+.pg-tba { margin: 0; padding: 16px 24px 20px; border-top: 1px solid var(--rule); font-style: italic; color: var(--ink-soft); }
 
 /* ---------- Contact ---------- */
 .contact { background: var(--paper); }
@@ -401,7 +430,6 @@ ol.subthemes li::marker { font-family: var(--serif); font-weight: 600; color: va
   .keynote-media .placeholder { display: none; }
   .narrow-grid .section-head { position: static; }
   .dates-panel { position: static; }
-  .pg-day { grid-template-columns: 1fr; gap: 16px; }
   .committee-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
@@ -415,9 +443,16 @@ ol.subthemes li::marker { font-family: var(--serif); font-weight: 600; color: va
   .track { grid-template-columns: 1fr; gap: 0; }
   .track-num { font-size: 3.2rem; margin-bottom: 8px; }
   .subthemes.plain { columns: 1; }
-  .pg-rooms { grid-template-columns: 1fr; }
-  .pg-common ul { columns: 1; }
-  .pg-room, .pg-common { padding: 16px; }
+  .pg-nav a, .pg-nav li:first-child a { padding: 10px 12px; }
+  .pg-nav-wd, .js .pg-print { display: none; }
+  .pg-day-head h3 { font-size: 1.7rem; }
+  .pg-block-head, .pg-session-head { padding-left: 14px; padding-right: 14px; }
+  .pg-row { grid-template-columns: 88px minmax(0, 1fr); gap: 4px 12px; padding-left: 14px; padding-right: 14px; }
+  .pg-meditation, .pg-poster { padding-left: 10px; }
+  .pg-what { grid-template-columns: 1fr; }
+  .pg-panel { margin: 14px; padding: 14px; }
+  .pg-panel dl div { grid-template-columns: 1fr; margin-bottom: 10px; }
+  .pg-tba { padding-left: 14px; padding-right: 14px; }
   .contact-list div { grid-template-columns: 1fr; gap: 2px; }
   .committee-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
   .cm-member .sp-portrait { --size: 108px; }
@@ -432,4 +467,30 @@ ol.subthemes li::marker { font-family: var(--serif); font-weight: 600; color: va
   .hero, .keynote { background: none; color: #000; }
   .hero h1, .keynote h2, .keynote-desc { color: #000; }
   details { display: block; }
+  /* "Print programme" button: only the programme section is printed */
+  .print-programme main > :not(#programme), .print-programme .site-footer, .print-programme .skip-link { display: none !important; }
+  .print-programme .pg-print-title { display: block; font-family: var(--serif); font-size: 15pt; line-height: 1.25; margin: 0 0 10pt; }
+  body, .print-programme #programme, .pg-status, .pg-panel { background: none; }
+  .print-programme #programme { padding: 0; border: 0; }
+  .print-programme #programme .wrap { max-width: none; padding: 0; }
+  .pg-nav, .pg-jump { display: none; }
+  .pg-day { padding-top: 14pt; }
+  .pg-day:not(:first-of-type) { break-before: page; }
+  .pg-block { background: none; margin-bottom: 8pt; font-size: 9pt; line-height: 1.35; }
+  .pg-day-head, .pg-block-head, .pg-session-head { break-after: avoid; }
+  .pg-row, .pg-panel, .pg-session-head, .pg-common, .pg-track-2 { break-inside: avoid; }
+  .pg-row { padding-top: 2.5pt; padding-bottom: 2.5pt; }
+  .pg-time, .pg-details, .pg-venue, .pg-formats, .pg-note, .pg-note .pg-title, .pg-note .pg-time { font-size: 8.5pt; line-height: 1.35; }
+  .pg-formats { margin-top: 4pt; }
+  .pg-badge { margin-bottom: 4pt; }
+  .pg-panel { margin: 8pt 18pt; padding: 8pt 14pt; }
+  .pg-tba { padding-top: 6pt; padding-bottom: 8pt; }
+  .pg-day-head { margin-bottom: 8pt; }
+  .pg-what { grid-template-columns: 150pt minmax(0, 1fr); }
+  .pg-block-head, .pg-session-head { padding-top: 6pt; padding-bottom: 4pt; }
+  .pg-block h5 { font-size: 12pt; margin-bottom: 2pt; }
+  .pg-block-head h4 { font-size: 13pt; margin-bottom: 2pt; }
+  .pg-talk-title, .pg-talk-title.tba { font-size: 10.5pt; line-height: 1.2; }
+  .pg-block a { color: inherit; text-decoration: none; }
+  .pg-badge, .pg-break, .pg-meditation { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

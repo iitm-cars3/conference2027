@@ -143,9 +143,10 @@ def speaker_item(s):
     aff = ", ".join(x for x in [s.get("affiliation", ""), s.get("country", "")] if x)
     t = (s.get("talk_title") or "").strip()
     talk = (f'<p class="talk">{e(t)}</p>' if t
+            else f'<p class="talk programme-role"><a href="{e(s.get("programme_link") or "#programme")}">{e(s["programme_role"])}</a></p>' if s.get("programme_role")
             else '<p class="talk tba">Title to be announced</p>')
     # Five rows shared across a grid row: portrait, name, designation, affiliation, title
-    return (f'<li class="speaker">{speaker_portrait(s)}'
+    return (f'<li class="speaker" id="speaker-{slug(s["name"])}">{speaker_portrait(s)}'
             f'<h4 class="sp-name">{name}</h4><p class="sp-role">{role}</p>'
             f'<p class="sp-aff">{e(aff)}</p>{talk}</li>')
 
@@ -202,62 +203,139 @@ def venues_html(data):
     return '<div class="venue-grid">' + "".join(out) + "</div>"
 
 
-def programme_html(p):
-    rooms = {r["id"]: r for r in p["rooms"]}
+def slug(name):
+    import unicodedata
+    n = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", n).strip("-")
 
-    def timed(item, cls):
-        t = f'<span class="pg-time">{e(item["time"])}</span>' if item.get("time") else ""
-        d = f'<p class="pg-details">{e(item["details"])}</p>' if item.get("details") else ""
-        return t, d
 
-    def session(sn):
-        t, d = timed(sn, "s")
-        chair = f'<p class="pg-chair">Chair: {e(sn["chair"])}</p>' if sn.get("chair") else ""
-        talks = ""
-        if sn.get("talks"):
-            talks = '<ul class="pg-talks">' + "".join(
-                f'<li>{"<span class=pg-time>" + e(k["time"]) + "</span> " if k.get("time") else ""}'
-                f'<span class="pg-speaker">{e(k.get("speaker", ""))}</span>'
-                f'{" — <i>" + e(k["title"]) + "</i>" if k.get("title") else ""}</li>' for k in sn["talks"]) + "</ul>"
-        return f'<li class="pg-session">{t}<span class="pg-title">{e(sn["title"])}</span>{chair}{d}{talks}</li>'
+def check_programme(p, speakers):
+    """Stop on malformed or overlapping slots, unknown talk speakers and sessions without
+    exactly one chair; warn about gaps and about names that have no speaker profile."""
+    def span(item, where):
+        m = re.fullmatch(r"(\d\d):(\d\d)–(\d\d):(\d\d)", item.get("time", ""))
+        if not m:
+            sys.exit(f"programme.json: {where}: time must look like 09:00–09:20, got {item.get('time')!r}")
+        h1, m1, h2, m2 = map(int, m.groups())
+        if h1 * 60 + m1 >= h2 * 60 + m2:
+            sys.exit(f"programme.json: {where}: slot {item['time']} ends before it starts")
+        return h1 * 60 + m1, h2 * 60 + m2
 
-    def activity(it):
-        t, d = timed(it, "a")
-        return f'<li>{t}<span class="pg-title">{e(it["title"])}</span>{d}</li>'
+    def walk(items, where, bounds=None):
+        prev = bounds[0] if bounds else None
+        for it in items:
+            at = f"{where}, {it.get('time')}"
+            a, b = span(it, at)
+            if prev is not None and a < prev:
+                sys.exit(f"programme.json: {at} overlaps the previous slot")
+            if prev is not None and a > prev:
+                print(f"WARNING programme.json: gap before {at}")
+            prev = b
+            if it["type"] == "session":
+                if not isinstance(it.get("chair"), str) or not it["chair"].strip():
+                    sys.exit(f"programme.json: {at}: a session needs exactly one chair")
+                walk(it["items"], f"{where}, session {it['number']}", (a, b))
+            if it["type"] == "talk" and it["speaker"] not in speakers:
+                sys.exit(f"programme.json: {at}: {it['speaker']!r} is not in speakers.json")
+            for n in [it.get("chair"), it.get("moderator"), it.get("facilitator"), *it.get("panellists", [])]:
+                if n and n not in speakers:
+                    print(f"WARNING programme.json: {n} has no speaker profile, so the name is not linked")
+            own = (speakers.get(it.get("speaker")) or {}).get("talk_title", "")
+            if it["type"] == "talk" and it.get("title") and it["title"] != own:
+                print(f"WARNING programme.json: {at}: title differs from speakers.json ({it['speaker']})")
+        if bounds and prev != bounds[1]:
+            if prev > bounds[1]:
+                sys.exit(f"programme.json: {where}: slots run past the end of the session")
+            print(f"WARNING programme.json: {where}: slots end before the session does")
 
-    out = [f'<p class="pg-status">{e(p["status_note"])}</p>'
-           if p.get("status_note") else ""]
-    out.append('<ol class="pg-days">')
     for day in p["days"]:
-        hours = f'<p class="pg-hours">{e(day["hours"])}</p>' if day.get("hours") else ""
-        if day.get("venue"):
-            hours += f'<p class="pg-venue"><a href="#venues">{e(day["venue"])}</a></p>'
-        parts = [f'<li class="pg-day"><header class="pg-day-head"><p class="pg-date">'
-                 f'<span class="day-wd">{e(day["weekday"])}</span>{e(day["date"])}</p>'
-                 f'<p class="pg-label">{e(day["label"])}</p>{hours}</header><div class="pg-day-body">']
-        if day.get("rooms"):
-            parts.append('<div class="pg-rooms">')
-            for rid, rd in day["rooms"].items():
-                r = rooms[rid]
-                note = f'<p class="pg-room-note">{e(r["note"])}</p>' if r.get("note") else ""
-                body = ""
-                if rd.get("sessions"):
-                    body += '<ol class="pg-sessions">' + "".join(session(x) for x in rd["sessions"]) + "</ol>"
-                if rd.get("tba"):
-                    body += f'<p class="pg-tba">{e(rd["tba"])}</p>'
-                parts.append(f'<section class="pg-room" aria-label="{e(r["name"])}"><h4 class="pg-room-name">'
-                             f'{e(r["name"])}<span>Parallel session</span></h4><p class="pg-room-sub">{e(r["subtitle"])}</p>'
-                             f'{note}{body}</section>')
-            parts.append("</div>")
-        if day.get("common"):
-            heading = "For all participants" if day.get("rooms") else "Common programme for all tracks"
-            parts.append(f'<section class="pg-common" aria-label="{heading}"><h4>{heading}</h4><ul>'
-                         + "".join(activity(x) for x in day["common"]) + "</ul></section>")
-        parts.append("</div></li>")
-        out.append("".join(parts))
-    out.append("</ol>")
-    if p.get("notes"):
-        out.append('<ul class="pg-notes">' + "".join(f"<li>{e(n)}</li>" for n in p["notes"]) + "</ul>")
+        # Each track's day, together with the common sessions, must run without overlaps
+        common = [x for b in day["blocks"] if b["type"] == "common" for x in b["items"]]
+        tracks = [b for b in day["blocks"] if b["type"] == "track" and b["items"]]
+        for label, own in [(f"Track {b['track']}", b["items"]) for b in tracks] or [("Common", [])]:
+            walk(sorted(common + own, key=lambda x: x.get("time", "")), f"{day['date']}, {label}")
+
+
+def programme_html(p, sp):
+    speakers = {s["name"]: s for s in sp["speakers"]}
+    check_programme(p, speakers)
+
+    def person(name):
+        if name in speakers:
+            return f'<a class="pg-person" href="#speaker-{slug(name)}">{e(name)}</a>'
+        if name == "Sant Rajinder Singh Ji Maharaj":
+            return f'<a class="pg-person" href="#keynote">{e(name)}</a>'
+        return f'<span class="pg-person">{e(name)}</span>'
+
+    def row(it):
+        kind = it["type"]
+        time = f'<span class="pg-time">{e(it["time"])}</span>'
+        if kind == "session":
+            return (f'<li class="pg-session" id="programme-session-{it["number"]}"><div class="pg-session-head">'
+                    f'<p class="pg-session-meta"><span class="pg-session-num">Session {it["number"]}</span>{time}</p>'
+                    f'<h5>{e(it["title"])}</h5>'
+                    f'<p class="pg-chair"><span class="pg-tag">Chair</span> {person(it["chair"])}</p></div>'
+                    f'<ol class="pg-list">{"".join(row(x) for x in it["items"])}</ol></li>')
+        if kind == "panel":
+            who = "".join(f"<li>{person(n)}</li>" for n in it["panellists"])
+            return (f'<li class="pg-panel" id="programme-panel"><p class="pg-session-meta"><span class="pg-session-num">Panel Discussion</span>'
+                    f'{time}</p><h5>{e(it["title"])}</h5>'
+                    f'<dl><div><dt>Moderator</dt><dd>{person(it["moderator"])}</dd></div>'
+                    f'<div><dt>Panellists</dt><dd><ul>{who}</ul></dd></div></dl></li>')
+        if kind == "talk":
+            title = it.get("title") or speakers[it["speaker"]].get("talk_title", "")
+            cell = (f'<span class="pg-talk-title">{e(title)}</span>' if title
+                    else '<span class="pg-talk-title tba">Title to be announced</span>')
+            body = f'{person(it["speaker"])}{cell}'
+        else:
+            body = f'<span class="pg-title">{e(it["title"])}</span>'
+            if it.get("speaker"):
+                body += person(it["speaker"])
+            if it.get("facilitator"):
+                body += f'<span><span class="pg-tag">Facilitator</span> {person(it["facilitator"])}</span>'
+            if it.get("details"):
+                body += f'<span class="pg-details">{e(it["details"])}</span>'
+        return f'<li class="pg-row pg-{kind}">{time}<div class="pg-what">{body}</div></li>'
+
+    def venue(v):
+        if not v.get("venue"):
+            return ""
+        text = e(v["venue"])
+        if v.get("venue_link"):
+            text = f'<a href="{e(v["venue_link"])}">{text}</a>'
+        if v.get("venue_note"):
+            text += f' <span class="pg-venue-note">({e(v["venue_note"])})</span>'
+        return f'<p class="pg-venue">{text}</p>'
+
+    nav = "".join(f'<li><a href="#{e(d["id"])}"><span class="pg-nav-wd">{e(d["weekday"])}</span> {e(d["nav"])}</a></li>'
+                  for d in p["days"])
+    out = [f'<p class="pg-status">{e(p["status_note"])}</p>' if p.get("status_note") else "",
+           f'<nav class="pg-nav" aria-label="Programme days"><ul>{nav}</ul>'
+           '<button type="button" class="pg-print">Print programme</button></nav>']
+    for day in p["days"]:
+        blocks, jumps = [], []
+        for bl in day["blocks"]:
+            if bl["type"] == "track":
+                n, tr = bl["track"], p["tracks"][str(bl["track"])]
+                bid = f'{day["id"]}-track-{n}'
+                jumps.append(f'<a href="#{e(bid)}">Track {n}</a>')
+                formats = "".join(f"<li>{e(x)}</li>" for x in tr.get("formats", [])) if bl["items"] else ""
+                head = (f'<p class="pg-badge">Track {n}</p><h4>{e(tr["title"])}</h4>{venue(tr)}'
+                        + (f'<ul class="pg-formats">{formats}</ul>' if formats else ""))
+                cls = f"pg-track-{n}"
+            else:
+                bid, cls = f'{day["id"]}-{bl["id"]}', "pg-common"
+                if len(day["blocks"]) > 1:
+                    jumps.append(f'<a href="#{e(bid)}">{e(bl.get("nav") or bl["title"])}</a>')
+                head = (f'<p class="pg-badge">Common programme for both tracks</p><h4>{e(bl["title"])}</h4>{venue(bl)}')
+            body = f'<ol class="pg-list">{"".join(row(x) for x in bl["items"])}</ol>' if bl["items"] else ""
+            if bl.get("tba"):
+                body += f'<p class="pg-tba">{e(bl["tba"])}</p>'
+            blocks.append(f'<section class="pg-block {cls}" id="{e(bid)}"><header class="pg-block-head">{head}</header>{body}</section>')
+        jump = f'<p class="pg-jump">{"".join(jumps)}</p>' if jumps else ""
+        out.append(f'<article class="pg-day" id="{e(day["id"])}"><header class="pg-day-head"><h3>'
+                   f'<span class="day-wd">{e(day["weekday"])}</span>{e(day["date"])}</h3>{jump}</header>'
+                   f'{"".join(blocks)}</article>')
     return "\n".join(out)
 
 
@@ -306,7 +384,7 @@ def main():
         "jsonld": jsonld(c, vn),
         "committee": committee_html(cm),
         "venues": venues_html(vn),
-        "programme": programme_html(pg),
+        "programme": programme_html(pg, sp),
     }
 
     def sub_block(m):

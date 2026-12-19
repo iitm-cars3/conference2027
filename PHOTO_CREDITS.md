@@ -32,6 +32,8 @@ Do not use AI-generated portraits or photographs of anyone other than the named 
 
 T. Vijaya Kumar, M. Jayasimhadri: no photograph yet (placeholders shown); the DTU website blocks automated access.
 
+Prashant Kumar Singh: `assets/img/speakers/prashant-kumar-singh.jpg`, supplied by the conference organisers (December 18, 2026); permission confirmed by the conference organisers.
+
 Divyashikha Sethia: `assets/img/speakers/divyashikha-sethia.jpg`, supplied by the conference organisers (December 18, 2026); permission confirmed by the conference organisers (December 18, 2026).
 
 All images were cropped to a square (keynote: 4:5) and recompressed as JPEG; none were upscaled.
