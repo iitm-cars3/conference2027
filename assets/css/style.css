@@ -381,7 +381,7 @@ ol.subthemes li::marker { font-family: var(--serif); font-weight: 600; color: va
 .contact-list dd { margin: 0; overflow-wrap: anywhere; }
 
 /* ---------- Organizing Committee ---------- */
-.committee-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 clamp(16px, 2.5vw, 32px); }
+.committee-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(16px, 2.5vw, 32px); }
 .cm-member { min-width: 0; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; padding-bottom: 24px; }
 @supports not (grid-template-rows: subgrid) { .cm-member { display: block; } }
 .cm-member .sp-portrait { --size: 132px; }
@@ -431,7 +431,7 @@ ol.subthemes li::marker { font-family: var(--serif); font-weight: 600; color: va
   .keynote-media .placeholder { display: none; }
   .narrow-grid .section-head { position: static; }
   .dates-panel { position: static; }
-  .committee-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .committee-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
   body { font-size: 1rem; }

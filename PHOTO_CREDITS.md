@@ -73,6 +73,5 @@ No photograph yet: Punnappurath Madhavan, Muhammedali P. P., R. C. Pradhan.
 |---|---|---|---|---|
 | Rajesh Kumar | `assets/img/committee/rajesh-kumar.jpg` | https://hss.iitm.ac.in/rajesh-kumar/ (official IIT Madras HSS profile image, resized) | Not stated | Official institutional headshot of a conference organiser; used at the organisers' request |
 | N. Sreekumar | `assets/img/committee/n-sreekumar.jpg` | https://hss.iitm.ac.in/sreekumar-n/ (official IIT Madras HSS profile image) | Not stated | Official institutional headshot of a conference organiser; used at the organisers' request |
-| Om Prakash | `assets/img/committee/om-prakash.jpg` | https://nehu.ac.in/faculty/display/447/Om%20Prakash (official NEHU profile image, border cropped) | Not stated | Official institutional headshot of a conference organiser; used at the organisers' request |
 
 Usha Udaar and Manish Saggar reuse their speaker photographs listed above.
