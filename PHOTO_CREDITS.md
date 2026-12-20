@@ -43,6 +43,8 @@ Arnav Bhavsar's photo was supplied as a background-removed cutout and placed on 
 
 Akash Tomar: `assets/img/speakers/akash-tomar.jpg`, photograph supplied by the speaker (December 13, 2026); cropped, location metadata removed.
 
+Ravindra PN, Arun Sasidharan, Rahul Venugopal, Praerna Chowdhury: `assets/img/speakers/ravindra-pn.jpg`, `arun-sasidharan.jpg`, `rahul-venugopal.jpg`, `praerna-chowdhury.jpg`, from the Centre for Consciousness Studies, NIMHANS team page (https://www.ccsnimhans.com/, files under `assets/images/team/`), as directed by the conference organisers (December 20, 2026). Credit not stated. Cropped to the face and recompressed; Praerna Chowdhury's is 300 px (source too small for 320 px, not upscaled); metadata removed.
+
 ## Track 2 (published December 10, 2026)
 
 | Speaker | File | Source | Credit | Permission basis |
