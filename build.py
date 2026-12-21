@@ -140,15 +140,21 @@ def speaker_item(s):
     if s.get("academic_title"):
         name = f'{e(s["academic_title"])} {name}'
     role = e(s.get("position") or "")
-    aff = ", ".join(x for x in [s.get("affiliation", ""), s.get("country", "")] if x)
+    # Cards show the short institutional form where one is given; the full name stays in the data.
+    # A no-break space before the country keeps it from wrapping onto a line of its own.
+    aff = ",\u00a0".join(e(x) for x in [s.get("affiliation_short") or s.get("affiliation", ""), s.get("country", "")] if x)
     t = (s.get("talk_title") or "").strip()
+    # No placeholder on the card when there is no title yet (the programme still shows one).
     talk = (f'<p class="talk">{e(t)}</p>' if t
             else f'<p class="talk programme-role"><a href="{e(s.get("programme_link") or "#programme")}">{e(s["programme_role"])}</a></p>' if s.get("programme_role")
-            else '<p class="talk tba">Title to be announced</p>')
-    # Five rows shared across a grid row: portrait, name, designation, affiliation, title
+            else '')
+    # Keep hyphenated names (e.g. S-VYASA) whole, and keep the middle dot on the designation's line.
+    aff = re.sub(r"(\S+-\S+)", r'<span class="nowrap">\1</span>', aff)
+    meta = (f'<span class="sp-role">{role}</span><span class="sp-sep" aria-hidden="true">\u00a0· </span>' if role else "") + f'<span class="sp-aff">{aff}</span>'
+    # Four rows shared across a grid row: portrait, name, designation · affiliation, talk title or role.
+    # The title row (and its separator) is omitted when there is no title or role.
     return (f'<li class="speaker" id="speaker-{slug(s["name"])}">{speaker_portrait(s)}'
-            f'<h4 class="sp-name">{name}</h4><p class="sp-role">{role}</p>'
-            f'<p class="sp-aff">{e(aff)}</p>{talk}</li>')
+            f'<h4 class="sp-name">{name}</h4><p class="sp-meta">{meta}</p>{talk}</li>')
 
 
 def speakers_html(data):
