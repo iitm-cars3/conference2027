@@ -150,6 +150,8 @@ def speaker_item(s):
             else '')
     # Keep hyphenated names (e.g. S-VYASA) whole, and keep the middle dot on the designation's line.
     aff = re.sub(r"(\S+-\S+)", r'<span class="nowrap">\1</span>', aff)
+    # A middle dot inside an affiliation stays at the end of its line, never the start of the next.
+    aff = aff.replace(" · ", "\u00a0· ")
     meta = (f'<span class="sp-role">{role}</span><span class="sp-sep" aria-hidden="true">\u00a0· </span>' if role else "") + f'<span class="sp-aff">{aff}</span>'
     # Four rows shared across a grid row: portrait, name, designation · affiliation, talk title or role.
     # The title row (and its separator) is omitted when there is no title or role.
