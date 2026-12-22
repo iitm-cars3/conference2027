@@ -352,8 +352,9 @@ ol.subthemes li::marker { font-family: var(--serif); font-weight: 600; color: va
 .pg-talk .pg-time { color: var(--maroon); }
 .pg-talk-title { font-family: var(--serif); font-size: 1.12rem; line-height: 1.35; font-style: italic; }
 .pg-talk-title.tba { color: var(--ink-soft); font-size: 1.02rem; }
-.pg-contributed .pg-what, .pg-note .pg-what, .pg-break .pg-what, .pg-event .pg-what, .pg-poster .pg-what { display: block; }
+.pg-contributed .pg-what, .pg-discussion .pg-what, .pg-note .pg-what, .pg-break .pg-what, .pg-event .pg-what, .pg-poster .pg-what { display: block; }
 .pg-contributed .pg-title { font-weight: 400; }
+.pg-discussion .pg-title { font-style: italic; }
 .pg-note { padding-top: 6px; padding-bottom: 6px; font-size: .9rem; color: var(--ink-soft); }
 .pg-note .pg-title, .pg-note .pg-time { font-weight: 400; font-size: .9rem; }
 .pg-break { background: var(--ivory-deep); }

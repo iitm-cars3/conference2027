@@ -7,8 +7,9 @@
       "venue": "Mahatma Hall (HSB-356), Second Floor, Humanities and Sciences Block, IIT Madras",
       "venue_link": "#venue-hsb",
       "formats": [
-        "Invited presentations: 20 minutes followed by 5 minutes of discussion.",
-        "Contributed oral presentations: 10 minutes followed by 5 minutes of discussion."
+        "Each 100-minute session opens with a 5-minute introduction by the session chair.",
+        "Invited presentations: 20 minutes. Contributed oral presentations: 10 minutes.",
+        "Each session closes with a 15-minute moderated discussion and audience Q&A, in which all of the session’s presenters take part."
       ]
     },
     "2": {
@@ -55,11 +56,11 @@
               "time": "09:20–11:00", "type": "session", "number": 1, "title": "Neuroscience and Neurotechnology of Meditation", "chair": "Narayanan Srinivasan",
               "items": [
                 { "time": "09:20–09:25", "type": "note", "title": "Chair’s Introduction" },
-                { "time": "09:25–09:50", "type": "talk", "speaker": "Supratim Ray" },
-                { "time": "09:50–10:05", "type": "contributed", "title": "Contributed Oral Presentation" },
-                { "time": "10:05–10:30", "type": "talk", "speaker": "Tharun Kumar Reddy Bollu" },
-                { "time": "10:30–10:55", "type": "talk", "speaker": "Manish Saggar" },
-                { "time": "10:55–11:00", "type": "note", "title": "Closing Discussion" }
+                { "time": "09:25–09:45", "type": "talk", "speaker": "Supratim Ray" },
+                { "time": "09:45–10:05", "type": "talk", "speaker": "Arun Sasidharan" },
+                { "time": "10:05–10:25", "type": "talk", "speaker": "Tharun Kumar Reddy Bollu" },
+                { "time": "10:25–10:45", "type": "talk", "speaker": "Manish Saggar" },
+                { "time": "10:45–11:00", "type": "discussion", "title": "Moderated Discussion and Audience Q&A" }
               ]
             },
             { "time": "11:00–11:20", "type": "break", "title": "Tea Break" },
@@ -67,11 +68,12 @@
               "time": "11:20–13:00", "type": "session", "number": 2, "title": "Meditation and Clinical Applications", "chair": "Mark Young",
               "items": [
                 { "time": "11:20–11:25", "type": "note", "title": "Chair’s Introduction" },
-                { "time": "11:25–11:50", "type": "talk", "speaker": "Andreas Michalsen" },
-                { "time": "11:50–12:05", "type": "contributed", "title": "Contributed Oral Presentation" },
-                { "time": "12:05–12:30", "type": "talk", "speaker": "Akash Tomar" },
-                { "time": "12:30–12:55", "type": "talk", "speaker": "Saraswati Sukumar" },
-                { "time": "12:55–13:00", "type": "note", "title": "Closing Discussion" }
+                { "time": "11:25–11:45", "type": "talk", "speaker": "Andreas Michalsen" },
+                { "time": "11:45–11:55", "type": "contributed", "title": "Contributed Oral Presentation" },
+                { "time": "11:55–12:15", "type": "talk", "speaker": "Akash Tomar" },
+                { "time": "12:15–12:25", "type": "contributed", "title": "Contributed Oral Presentation" },
+                { "time": "12:25–12:45", "type": "talk", "speaker": "Saraswati Sukumar" },
+                { "time": "12:45–13:00", "type": "discussion", "title": "Moderated Discussion and Audience Q&A" }
               ]
             },
             { "time": "13:00–14:00", "type": "break", "title": "Lunch" },
@@ -79,11 +81,11 @@
               "time": "14:00–15:40", "type": "session", "number": 3, "title": "Consciousness, Perception and Contemplative Traditions", "chair": "Usha Udaar",
               "items": [
                 { "time": "14:00–14:05", "type": "note", "title": "Chair’s Introduction" },
-                { "time": "14:05–14:30", "type": "talk", "speaker": "Narayanan Srinivasan" },
-                { "time": "14:30–14:45", "type": "contributed", "title": "Contributed Oral Presentation" },
-                { "time": "14:45–15:10", "type": "talk", "speaker": "Jyoti Kumar" },
-                { "time": "15:10–15:35", "type": "talk", "speaker": "Swayam Bagaria" },
-                { "time": "15:35–15:40", "type": "note", "title": "Closing Discussion" }
+                { "time": "14:05–14:25", "type": "talk", "speaker": "Narayanan Srinivasan" },
+                { "time": "14:25–14:45", "type": "talk", "speaker": "Ravindra PN" },
+                { "time": "14:45–15:05", "type": "talk", "speaker": "Jyoti Kumar" },
+                { "time": "15:05–15:25", "type": "talk", "speaker": "Swayam Bagaria" },
+                { "time": "15:25–15:40", "type": "discussion", "title": "Moderated Discussion and Audience Q&A" }
               ]
             },
             { "time": "15:40–16:00", "type": "break", "title": "Tea Break" },
@@ -125,11 +127,11 @@
               "time": "09:20–11:00", "type": "session", "number": 4, "title": "Meditation Research: Evidence, Methods and Emerging Technologies", "chair": "Andreas Michalsen",
               "items": [
                 { "time": "09:20–09:25", "type": "note", "title": "Chair’s Introduction" },
-                { "time": "09:25–09:50", "type": "talk", "speaker": "Mark Young" },
-                { "time": "09:50–10:05", "type": "contributed", "title": "Contributed Oral Presentation" },
-                { "time": "10:05–10:30", "type": "talk", "speaker": "Divyashikha Sethia" },
-                { "time": "10:30–10:55", "type": "talk", "speaker": "Gary Moed" },
-                { "time": "10:55–11:00", "type": "note", "title": "Closing Discussion" }
+                { "time": "09:25–09:45", "type": "talk", "speaker": "Mark Young" },
+                { "time": "09:45–10:05", "type": "talk", "speaker": "Praerna Chowdhury" },
+                { "time": "10:05–10:25", "type": "talk", "speaker": "Rahul Venugopal" },
+                { "time": "10:25–10:45", "type": "talk", "speaker": "Gary Moed" },
+                { "time": "10:45–11:00", "type": "discussion", "title": "Moderated Discussion and Audience Q&A" }
               ]
             },
             { "time": "11:00–11:20", "type": "break", "title": "Tea Break" },
@@ -137,11 +139,11 @@
               "time": "11:20–13:00", "type": "session", "number": 5, "title": "Meditation, Mental Health and Resilience", "chair": "Saraswati Sukumar",
               "items": [
                 { "time": "11:20–11:25", "type": "note", "title": "Chair’s Introduction" },
-                { "time": "11:25–11:50", "type": "talk", "speaker": "Lalit Kumar" },
-                { "time": "11:50–12:05", "type": "contributed", "title": "Contributed Oral Presentation" },
-                { "time": "12:05–12:30", "type": "talk", "speaker": "T. Vijaya Kumar" },
-                { "time": "12:30–12:55", "type": "talk", "speaker": "Jobin K" },
-                { "time": "12:55–13:00", "type": "note", "title": "Closing Discussion" }
+                { "time": "11:25–11:45", "type": "talk", "speaker": "Lalit Kumar" },
+                { "time": "11:45–12:05", "type": "talk", "speaker": "T. Vijaya Kumar" },
+                { "time": "12:05–12:25", "type": "talk", "speaker": "Jobin K" },
+                { "time": "12:25–12:45", "type": "talk", "speaker": "Divyashikha Sethia" },
+                { "time": "12:45–13:00", "type": "discussion", "title": "Moderated Discussion and Audience Q&A" }
               ]
             },
             { "time": "13:00–14:00", "type": "break", "title": "Lunch" },
@@ -149,11 +151,12 @@
               "time": "14:00–15:40", "type": "session", "number": 6, "title": "Contemplative Practice, Education and Human Flourishing", "chair": "M. Jayasimhadri",
               "items": [
                 { "time": "14:00–14:05", "type": "note", "title": "Chair’s Introduction" },
-                { "time": "14:05–14:30", "type": "talk", "speaker": "Usha Rani" },
-                { "time": "14:30–14:45", "type": "contributed", "title": "Contributed Oral Presentation" },
-                { "time": "14:45–15:10", "type": "talk", "speaker": "Arnav Bhavsar" },
-                { "time": "15:10–15:35", "type": "talk", "speaker": "Anup Naha" },
-                { "time": "15:35–15:40", "type": "note", "title": "Closing Discussion" }
+                { "time": "14:05–14:25", "type": "talk", "speaker": "Usha Rani" },
+                { "time": "14:25–14:35", "type": "contributed", "title": "Contributed Oral Presentation" },
+                { "time": "14:35–14:55", "type": "talk", "speaker": "Arnav Bhavsar" },
+                { "time": "14:55–15:05", "type": "contributed", "title": "Contributed Oral Presentation" },
+                { "time": "15:05–15:25", "type": "talk", "speaker": "Anup Naha" },
+                { "time": "15:25–15:40", "type": "discussion", "title": "Moderated Discussion and Audience Q&A" }
               ]
             },
             { "time": "15:40–16:00", "type": "break", "title": "Tea Break" }
